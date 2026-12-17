@@ -32,6 +32,7 @@ See **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)** for the audit, tokens, motion spec 
 ## Data Sources
 - **PNG Department of Treasury**: 2027 National Budget, Volume 1: Tables 1, 6, 7, 22, 33 and Appendix 1 (provincial grants). All 2027 figures are in `data/budget2027.ts`, with the table each comes from.
 - **KPMG PNG** and **PwC PNG**: 2027 Budget summaries, used to cross-check figures and for the 2028 projection.
+- **NSO national accounts**: GDP for 2023–2025 (K136.5bn in 2025), used for GDP per person and to size the budget against the economy. Budget-year % of GDP ratios use Treasury's GDP forecast, since NSO measures past years only.
 - **NSO 2024 National Population Census** (final figures, October 2025): national and provincial population for all per-person figures.
 - **Earlier edition data** (`constants.ts`): the 2024–2026 sector, province and district estimates from the 2026 version of this dashboard. They are tagged *Earlier estimate* in the app because they do not reconcile to Treasury tables.
 - **Province boundaries**: geoBoundaries PNG ADM1 (CC BY 4.0).

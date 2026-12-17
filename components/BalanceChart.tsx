@@ -1,5 +1,5 @@
 import React from 'react';
-import { FISCAL_PATH } from '../data/budget2027';
+import { FISCAL_PATH, GDP_BASIS } from '../data/budget2027';
 import { kinaSigned, kinaExact } from '../lib/format';
 import { useMounted } from '../lib/hooks';
 import { useTip } from './ui';
@@ -46,7 +46,7 @@ const BalanceChart: React.FC<{ highlight: string }> = ({ highlight }) => {
           return (
             <g key={d.key} className="col" tabIndex={0}
               aria-label={`${d.label} ${KIND[d.kind]}: ${kinaSigned(d.balance)}, ${d.balancePctGdp}% of GDP`}
-              {...bind(<><b>{d.label} ({KIND[d.kind]})</b>Revenue {kinaExact(d.revenue)}<br />Spending {kinaExact(d.expenditure)}<br />Balance {kinaExact(d.balance)} · {d.balancePctGdp}% of GDP</>)}>
+              {...bind(<><b>{d.label} ({KIND[d.kind]})</b>Revenue {kinaExact(d.revenue)}<br />Spending {kinaExact(d.expenditure)}<br />Balance {kinaExact(d.balance)} · {d.balancePctGdp}% of GDP{GDP_BASIS[d.key] ? <><br />GDP: {GDP_BASIS[d.key].source}</> : <><br />GDP: Treasury forecast</>}</>)}>
               <rect x={cx - slot / 2} y={padT - 20} width={slot} height={H - padT} fill="transparent" />
               <rect x={cx - bw / 2} y={top} width={bw} height={h} rx={4} fill={fill}
                 stroke={d.kind === 'projection' ? 'var(--c-gold)' : 'none'} strokeDasharray="4 3"

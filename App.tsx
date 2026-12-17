@@ -9,8 +9,6 @@ import Changes from './views/Changes';
 import Explorer from './views/Explorer';
 import { Year, YearContext, yearInfo } from './components/ui';
 import { useHashRoute, useStoredState } from './lib/hooks';
-import { KPMG_2027, PWC_2027, TREASURY_2027_VOL1 } from './data/budget2027';
-import { KPMG_REPORT_URL, TREASURY_URL } from './constants';
 
 const ROUTES = ['brief', 'overview', 'revenue', 'spending', 'provinces', 'changes', 'explorer'] as const;
 type Route = (typeof ROUTES)[number];
@@ -99,29 +97,6 @@ const App: React.FC = () => {
         <div key={route}><View go={go} /></div>
       </main>
 
-      <footer className="foot">
-        <div className="wrap cols">
-          <div>
-            <h2>Sources</h2>
-            <ul>
-              <li><a href={TREASURY_2027_VOL1} target="_blank" rel="noreferrer">Treasury, 2027 National Budget, Volume 1</a></li>
-              <li><a href={KPMG_2027} target="_blank" rel="noreferrer">KPMG PNG, 2027 Budget summary</a></li>
-              <li><a href={PWC_2027} target="_blank" rel="noreferrer">PwC PNG, 2027 Budget insights</a></li>
-              <li><a href={KPMG_REPORT_URL} target="_blank" rel="noreferrer">KPMG PNG, 2026 Budget review</a></li>
-              <li><a href={TREASURY_URL} target="_blank" rel="noreferrer">Department of Treasury</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2>How to read the tags</h2>
-            <p><b>Treasury</b>: printed in the budget papers. <b>Derived</b>: computed from printed totals so charts add up. <b>Earlier estimate</b>: carried over from the 2026 edition of this dashboard and not reconciled to Treasury tables.</p>
-          </div>
-          <div>
-            <h2>Shortcuts</h2>
-            <p>1–7 switch sections · Y switches year · / searches the data. Province boundaries: geoBoundaries (CC BY 4.0).</p>
-            <p style={{ marginTop: 'var(--sp-3)', opacity: .8 }}>An independent visualisation of public budget papers, not an official government publication.</p>
-          </div>
-        </div>
-      </footer>
     </YearContext.Provider>
   );
 };

@@ -71,6 +71,7 @@ const ProvinceMap: React.FC<Props> = ({ data, selected, hover, onSelect, onHover
           <svg width="22" height="12"><rect width="22" height="12" fill="url(#partial)" rx="2" /></svg> Partial data
         </span>
       </figcaption>
+      <p className="xsmall muted" style={{ marginTop: 'var(--sp-2)' }}>Boundaries: geoBoundaries (CC BY 4.0).</p>
       {el}
     </figure>
   );

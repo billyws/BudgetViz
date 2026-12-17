@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { useYear } from '../components/ui';
 import {
-  FISCAL_PATH, POPULATION_2024, PRIORITIES_2027, REVENUE, SECTORS_2027, SECTOR_UNASSIGNED_2027, WORKFORCE_2027,
+  FISCAL_PATH, NSO_GDP, NSO_GDP_LATEST, POPULATION_2024, gdpPerPerson, PRIORITIES_2027, REVENUE, SECTORS_2027, SECTOR_UNASSIGNED_2027, WORKFORCE_2027,
 } from '../data/budget2027';
 import { kinaM } from '../lib/format';
 import { useMounted, useTween } from '../lib/hooks';
@@ -97,6 +97,8 @@ const WORDS: [string, string][] = [
   ['DSIP', 'District Services Improvement Program: money for projects in each district.'],
   ['Grant', 'Money given for a purpose: to provinces from the government, or to PNG from other countries.'],
   ['Billion', 'One thousand million. K1 billion is written K1bn or K1,000m.'],
+  ['GDP', 'Gross domestic product: the value of everything made and sold in PNG in a year. It measures the size of the economy.'],
+  ['NSO', 'The National Statistical Office. It counts PNG’s people (the census) and measures the economy (GDP).'],
 ];
 
 /* ---------------------------------------------------------------- component */
@@ -237,6 +239,7 @@ const Brief: React.FC<{ go: (r: any) => void }> = ({ go }) => {
           <ul className="simple-list">
             <li><b>K1 billion</b> is one thousand million kina. If you counted one kina every second, day and night, it would take about <b>32 years</b>.</li>
             <li>The whole 2027 budget, <b>K33.1 billion</b>, is about <b>{kinaWhole(perHead)}</b> for each person, or <b>K{(perHead / 365).toFixed(0)}</b> a day.</li>
+            <li>Everything made and sold in PNG in {NSO_GDP_LATEST.year} (the economy, or GDP) was worth <b>K{NSO_GDP_LATEST.nominal} billion</b>: about <b>{kinaWhole(gdpPerPerson(NSO_GDP_LATEST.nominal))}</b> per person. The 2027 budget is about <b>{Math.round(y27.expenditure / 10 / NSO_GDP_LATEST.nominal)}%</b> of that.</li>
             <li>Health is <b>{kinaWhole(perPerson(sec('S-HLT').total))}</b> per person for the year: about <b>K{(perPerson(sec('S-HLT').total) / 52).toFixed(0)}</b> a week.</li>
             <li>Education is <b>{kinaWhole(perPerson(sec('S-EDU').total))}</b> per person for the year: about <b>K{(perPerson(sec('S-EDU').total) / 52).toFixed(0)}</b> a week.</li>
           </ul>
@@ -262,7 +265,7 @@ const Brief: React.FC<{ go: (r: any) => void }> = ({ go }) => {
         </div>
         <p className="xsmall muted" style={{ marginTop: 'var(--sp-4)' }}>
           Per-person amounts divide the budget by the 2024 Census count of {POPULATION_2024.toLocaleString('en-PG')} people. PNG’s population has grown since, so the real amount per person is a little lower.
-          Figures are from the Treasury 2027 Budget, Volume 1.
+          Budget figures: Treasury 2027 Budget, Volume 1. Economy (GDP) and population: National Statistical Office (NSO).
         </p>
       </section>
     </div>

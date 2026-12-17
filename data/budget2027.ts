@@ -55,7 +55,7 @@ export type FiscalYear = {
 
 // Treasury Vol 1 Tables 6, 7, 33 and Table 1 (13-Year Fiscal Plan); 2028 from PwC reproduction of Table 1.
 export const FISCAL_PATH: FiscalYear[] = [
-  { key: '2025A', label: '2025', kind: 'actual', revenue: 23234.5, expenditure: 26115.1, balance: -2880.5, balancePctGdp: -2.1, debt: 68462.4, debtPctGdp: 50.2, interest: 3403.4 },
+  { key: '2025A', label: '2025', kind: 'actual', revenue: 23234.5, expenditure: 26115.1, balance: -2880.5, balancePctGdp: +(-2880.5 / 1365).toFixed(1), debt: 68462.4, debtPctGdp: +(68462.4 / 1365).toFixed(1), interest: 3403.4 }, // % of NSO 2025 GDP (K136.5bn)
   { key: '2026B', label: '2026', kind: 'budget', revenue: 29307.1, expenditure: 30915.2, balance: -1608.2, balancePctGdp: -1.1, debt: 66215.7, debtPctGdp: 45.5, interest: 3723.0 },
   { key: '2026S', label: '2026 rev.', kind: 'revised', revenue: 30637.8, expenditure: 32245.9, balance: -1608.1, balancePctGdp: -1.0, debt: 70070.5, debtPctGdp: 43.6, interest: 4023.0 },
   { key: '2027B', label: '2027', kind: 'budget', revenue: 33373.2, expenditure: 33123.2, balance: 250.0, balancePctGdp: 0.1, debt: 69820.6, debtPctGdp: 40.0, interest: 4003.0 },
@@ -262,3 +262,28 @@ export const CENSUS_2024: Record<string, number> = {
 
 /** Public-service workforce planned for 2027 (Treasury Vol 1, Table 1, headcounts). */
 export const WORKFORCE_2027 = { teachers: 82701, healthWorkers: 19431, police: 8170 };
+
+/* ---------------------------------------------------------------- Economy (NSO) */
+
+export const NSO_GDP_URL = 'https://www.nso.gov.pg/statistics/economy/gross-domestic-products/';
+
+/**
+ * NSO national accounts, K billion. 2025 is NSO's latest release (+15.0% nominal, +6.2% real).
+ * NSO measures years that have happened; budget years use Treasury's GDP forecast.
+ */
+export const NSO_GDP = [
+  { year: 2023, nominal: 110.6, real: 69.5 },
+  { year: 2024, nominal: 118.7, real: 72.2 },
+  { year: 2025, nominal: 136.5, real: 76.7 },
+];
+export const NSO_GDP_LATEST = NSO_GDP[NSO_GDP.length - 1];
+/** GDP per person: NSO GDP ÷ NSO 2024 Census population (Kina). */
+export const gdpPerPerson = (nominalBn: number) => (nominalBn * 1e9) / POPULATION_2024;
+
+/** GDP each fiscal-path year is measured against, and who measured it (K million). */
+export const GDP_BASIS: Record<string, { gdp: number; source: 'NSO' | 'Treasury forecast' }> = {
+  '2025A': { gdp: 136500, source: 'NSO' },
+  '2026B': { gdp: 145601.0, source: 'Treasury forecast' },
+  '2026S': { gdp: 160800, source: 'Treasury forecast' },
+  '2027B': { gdp: 174509.1, source: 'Treasury forecast' },
+};

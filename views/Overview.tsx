@@ -5,7 +5,7 @@ import Sankey from '../components/Sankey';
 import { SECTOR_GROUPS, SOURCE_GROUPS, USE_GROUPS, sources, usesBySector2027, usesByType } from '../lib/flows';
 import { useStoredState } from '../lib/hooks';
 import { InfoTip, Kpi, SourceTag, useYear } from '../components/ui';
-import { ASSUMPTIONS, FISCAL_PATH, HEADLINE_2027 } from '../data/budget2027';
+import { ASSUMPTIONS, CENSUS_URL, FISCAL_PATH, GDP_BASIS, HEADLINE_2027, KPMG_2027, NSO_GDP, NSO_GDP_LATEST, NSO_GDP_URL, POPULATION_2024, PWC_2027, TREASURY_2027_VOL1, gdpPerPerson } from '../data/budget2027';
 import { kinaM, kinaSigned, pct } from '../lib/format';
 
 const THEMES = [
@@ -63,7 +63,7 @@ const Overview: React.FC<{ go: (r: any) => void }> = ({ go }) => {
           value={now.balance} format={(n) => kinaSigned(n, 1)}
           foot={<span>{now.balancePctGdp > 0 ? '+' : ''}{now.balancePctGdp}% of GDP</span>} />
         <Kpi i={3} label={<>Debt to GDP <InfoTip term="Debt-to-GDP" /></>} value={now.debtPctGdp} format={(n) => pct(n)}
-          foot={<><span className={`delta ${now.debtPctGdp <= prev.debtPctGdp ? 'up' : 'down'}`}>{now.debtPctGdp <= prev.debtPctGdp ? '↓' : '↑'} {Math.abs(now.debtPctGdp - prev.debtPctGdp).toFixed(1)} pts</span><span>{kinaM(now.debt)} owed</span></>} />
+          foot={<><span className="xsmall">GDP: {GDP_BASIS[cur].source}</span><span className={`delta ${now.debtPctGdp <= prev.debtPctGdp ? 'up' : 'down'}`}>{now.debtPctGdp <= prev.debtPctGdp ? '↓' : '↑'} {Math.abs(now.debtPctGdp - prev.debtPctGdp).toFixed(1)} pts</span><span>{kinaM(now.debt)} owed</span></>} />
       </div>
 
       <section className="section reveal" style={{ '--i': 4 } as React.CSSProperties}>
@@ -84,6 +84,32 @@ const Overview: React.FC<{ go: (r: any) => void }> = ({ go }) => {
         <div className="chips" style={{ marginTop: 'var(--sp-4)', gap: 'var(--sp-5)' }}>
           <button className="link" onClick={() => go('revenue')}>Every revenue line <ArrowRight size={16} /></button>
           <button className="link" onClick={() => go('spending')}>Every spending line <ArrowRight size={16} /></button>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <h2 className="h2">PNG’s economy grew to K{NSO_GDP_LATEST.nominal}bn in {NSO_GDP_LATEST.year}, about K{Math.round(gdpPerPerson(NSO_GDP_LATEST.nominal)).toLocaleString('en-PG')} per person</h2>
+            <p>Gross domestic product (GDP) from the National Statistical Office, divided by the {POPULATION_2024.toLocaleString('en-PG')} people counted in NSO’s 2024 Census. NSO measures years that have happened, so the budget-year shares of GDP above use Treasury’s forecast.</p>
+          </div>
+        </div>
+        <div className="kpis" style={{ marginTop: 0 }}>
+          {NSO_GDP.map((g, i) => (
+            <div key={g.year} className={`kpi ${i === NSO_GDP.length - 1 ? 'is-brand' : ''}`}>
+              <div className="kpi-label">GDP {g.year} (NSO)</div>
+              <div className="kpi-value">K{g.nominal}bn</div>
+              <div className="kpi-foot">
+                <span>K{Math.round(gdpPerPerson(g.nominal)).toLocaleString('en-PG')} per person</span>
+                {i > 0 && <span className="delta up">+{(((g.real / NSO_GDP[i - 1].real) - 1) * 100).toFixed(1)}% real growth</span>}
+              </div>
+            </div>
+          ))}
+          <div className="kpi is-gold">
+            <div className="kpi-label">{curLabel} compared with the economy</div>
+            <div className="kpi-value">{Math.round((now.expenditure / 1000 / NSO_GDP_LATEST.nominal) * 100)}%</div>
+            <div className="kpi-foot"><span>of NSO’s {NSO_GDP_LATEST.year} GDP; {(now.expenditure / GDP_BASIS[cur].gdp * 100).toFixed(0)}% of Treasury’s {curLabel.slice(0, 4)} forecast</span></div>
+          </div>
         </div>
       </section>
 
@@ -124,6 +150,12 @@ const Overview: React.FC<{ go: (r: any) => void }> = ({ go }) => {
           </div>
         </section>
       )}
+      <p className="xsmall muted section">
+        Sources: <a href={TREASURY_2027_VOL1} target="_blank" rel="noreferrer">Treasury, 2027 Budget Volume 1</a> ·{' '}
+        <a href={KPMG_2027} target="_blank" rel="noreferrer">KPMG</a> and <a href={PWC_2027} target="_blank" rel="noreferrer">PwC</a> 2027 summaries ·{' '}
+        GDP: <a href={NSO_GDP_URL} target="_blank" rel="noreferrer">NSO national accounts</a> ·{' '}
+        Population: <a href={CENSUS_URL} target="_blank" rel="noreferrer">NSO 2024 Census</a>. An independent visualisation, not an official government publication.
+      </p>
     </div>
   );
 };

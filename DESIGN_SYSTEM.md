@@ -54,7 +54,7 @@ The palette comes from the PNG flag: **red** leads, **gold** is the single sharp
 |---|---|---|---|
 | `--c-brand` | `#c8102e` | `#e2364d` | Header band, selected-year bars, primary button |
 | `--c-gold` | `#f2b705` | `#f5c33b` | Surplus, "New in 2027", highlights. Never text on white |
-| `--c-night` | `#17151a` | — | Footer band, tooltips |
+| `--c-night` | `#17151a` | — | Tooltips, toasts |
 | `--c-bg` / `--c-surface` | `#ffffff` | `#121113` / `#1a181b` | Page and card ground |
 | `--c-surface-2` | `#f6f4f2` | `#232025` | Wells, hover rows |
 | `--c-ink` / `--c-ink-2` / `--c-ink-3` | `#17151a` / `#5d5960` / `#77727a` | `#f2eff0` / `#b2adb4` / `#9a95a0` | Text, 3 steps only |

@@ -228,13 +228,6 @@ table.data tbody tr:hover { background: var(--c-surface-2); }
 .measure h3 { font-size: var(--fs-md); }
 .measure .when { font-size: var(--fs-xs); color: var(--c-ink-2); font-weight: var(--fw-semibold); }
 
-/* ---------- Footer ---------- */
-.foot { background: var(--c-night); color: #e9e6e7; padding-block: var(--sp-8); font-size: var(--fs-sm); }
-.foot a { color: #fff; }
-.foot .cols { display: grid; gap: var(--sp-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.foot h2 { font-size: var(--fs-md); margin-bottom: var(--sp-2); color: #fff; }
-.foot ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--sp-1); }
-
 /* Toast */
 .toast { position: fixed; left: 50%; bottom: var(--sp-6); transform: translateX(-50%); background: var(--c-night); color: #fff; padding: var(--sp-3) var(--sp-5); border-radius: var(--r-pill); box-shadow: var(--sh-3); z-index: var(--z-toast); animation: rise var(--dur-2) var(--ease-out) both; font-size: var(--fs-sm); }
 @media (max-width: 720px) { .toast { bottom: 96px; } }
