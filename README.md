@@ -1,67 +1,104 @@
 <div align="center">
 <img width="1200" height="475" alt="BudgetViz Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 
-# 🇵🇬 BudgetViz: PNG National Budget 2027 (with 2026)
-**An interactive guide to Papua New Guinea's 2027 National Budget, "En Route to Economic Empowerment", the first budget to forecast a surplus since 2010.**
+# BudgetViz: PNG National Budget 2027
+
+An interactive guide to Papua New Guinea's 2027 National Budget, *En Route to Economic Empowerment*, with the 2026 Budget for comparison.
+
 </div>
 
-## Purpose
-BudgetViz bridges the gap between the budget papers and public understanding. It shows where the money comes from, where it goes, what reaches each province and what changes for households and business, for the 2027 Budget with the 2026 Budget alongside.
+BudgetViz turns the Treasury budget papers into something anyone can read: where the money comes from, where it goes, what reaches each province and what changes for households and businesses.
 
-## What's in it
-- **Year switch (2026 / 2027)** in the header, remembered between visits. Figures tween to the new year instead of reloading.
-- **In brief** (the landing page, written for everyone): what the budget means for each person, the budget as coins out of every K100, a card for each essential service (education, health, police, roads, water and power, farming, help with living costs, district funding) with per-person amounts and what it pays for, where the money comes from, whether the government is living within its means, and budget words in plain language.
-- **Overview**: the fiscal balance from the 2025 deficit to the 2027 surplus, headline KPIs, a **Sankey chart** of how revenue flows through the budget to spending by type or by sector (with borrowing in deficit years and the surplus in 2027), six things to know, and the forecast's assumptions.
-- **Revenue**: every Treasury revenue line, with the comparison year marked on each bar.
-- **Spending**: Treasury Table 22 sectors (recurrent vs capital), Table 7 economic classification, and the named 2027 priorities. In 2026 mode it shows the dashboard's earlier sector detail with program drill-down.
-- **Provinces**: a self-contained SVG map of all 22 provinces coloured by 2027 national transfers, per-person transfers, function grants or GST share, with a ranked list and a breakdown for each province.
-- **What changes in 2027**: tax and cost-of-living measures, filterable by who they affect.
-- **Data explorer**: every figure in the app, searchable and sortable, with CSV copy and download.
-- **Source tags** on every figure: *Treasury* (printed in the papers), *Derived* (computed from printed totals so charts add up) or *Earlier estimate* (carried over from the 2026 edition).
-- Keyboard shortcuts (1–7 views, Y year, / search), shareable `#view` URLs, dark mode, reduced-motion support and a phone layout with bottom navigation.
+## Features
 
-See **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)** for the audit, tokens, motion spec and component guide.
+The app has seven sections, each with its own shareable URL (`#brief`, `#overview` and so on):
 
-## Tech Stack
-- **Frontend**: React 19, TypeScript, Vite
-- **Styling**: design tokens as CSS custom properties (`styles/tokens.css`), no CSS framework
-- **Charts & map**: hand-built SVG/HTML with CSS transitions; province shapes pre-projected by `tools/makeShapes.mjs` (no map library or tile server)
-- **Icons**: Lucide React
-- **AI**: Google Gemini assistant (`services/geminiService.ts`), briefed with the 2027 figures
+| Section | What it shows |
+| --- | --- |
+| **In brief** | The landing page, in plain language: spending per person, the budget as coins out of every K100, and what each essential service costs and pays for. |
+| **Overview** | The path from the 2025 deficit to the 2027 surplus, headline figures, a Sankey chart of how revenue flows to spending, and the forecast's assumptions. |
+| **Revenue** | Every Treasury revenue line, with the comparison year marked on each bar. |
+| **Spending** | Spending by sector (recurrent vs capital), by economic type, and the named 2027 priorities. |
+| **Provinces** | A map of all 22 provinces, coloured by national transfers, per-person transfers, function grants or GST share. |
+| **What changes in 2027** | Tax and cost-of-living measures, filterable by who they affect. |
+| **Data explorer** | Every figure in the app, searchable and sortable, with CSV copy and download. |
 
-## Data Sources
-- **PNG Department of Treasury**: 2027 National Budget, Volume 1: Tables 1, 6, 7, 22, 33 and Appendix 1 (provincial grants). All 2027 figures are in `data/budget2027.ts`, with the table each comes from.
-- **KPMG PNG** and **PwC PNG**: 2027 Budget summaries, used to cross-check figures and for the 2028 projection.
-- **NSO national accounts**: GDP for 2023–2025 (K136.5bn in 2025), used for GDP per person and to size the budget against the economy. Budget-year % of GDP ratios use Treasury's GDP forecast, since NSO measures past years only.
-- **NSO 2024 National Population Census** (final figures, October 2025): national and provincial population for all per-person figures.
-- **Earlier edition data** (`constants.ts`): the 2024–2026 sector, province and district estimates from the 2026 version of this dashboard. They are tagged *Earlier estimate* in the app because they do not reconcile to Treasury tables.
+Across the app:
+
+- **Year switch** between 2027 and 2026, remembered between visits.
+- **Source tags** on every figure: *Treasury* (printed in the budget papers), *Derived* (computed from printed totals so charts add up) or *Earlier estimate* (carried over from the 2026 edition, not reconciled to Treasury tables).
+- **Keyboard shortcuts**: `1`–`7` switch sections, `Y` switches year, `/` searches the data.
+- Dark mode that follows the system setting, reduced-motion support, and a bottom navigation bar on phones.
+
+## Getting started
+
+Requires Node.js 18 or later.
+
+```bash
+git clone https://github.com/billyws/BudgetViz.git
+cd BudgetViz
+npm install
+npm run dev        # http://localhost:3000
+```
+
+To build and preview the production version:
+
+```bash
+npm run build
+npm run preview
+```
+
+No API keys are needed to run the app.
+
+### Docker
+
+The Dockerfile builds the app and serves it with nginx on port 8080 (the Cloud Run default):
+
+```bash
+docker build -t budgetviz .
+docker run -p 8080:8080 budgetviz
+```
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| `views/` | One component per section |
+| `components/` | Shared UI, the Sankey and balance charts, and the province map |
+| `data/budget2027.ts` | All 2027 figures, each noting the Treasury table it comes from |
+| `constants.ts` | 2024–2026 estimates from the earlier edition of this dashboard |
+| `styles/` | Design tokens (`tokens.css`) and component styles (`app.css`) |
+| `tools/makeShapes.mjs` | Script that generates the province map shapes |
+
+The design system (tokens, motion and component guidelines) is documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+
+### Regenerating the map shapes
+
+The province outlines are pre-projected into SVG paths in `data/provinceShapes.ts`, so the app needs no map library or tile server. To regenerate them from a simplified geoBoundaries GeoJSON file:
+
+```bash
+npm install --no-save d3-geo
+node tools/makeShapes.mjs <simplified.geojson> data/provinceShapes.ts
+```
+
+### AI assistant (not currently shown)
+
+`components/ChatBot.tsx` and `services/geminiService.ts` contain a Google Gemini budget assistant that the app doesn't currently display. To work on it, put your key in `.env.local`, which is gitignored (a plain `.env` is not):
+
+```bash
+GEMINI_API_KEY=your-key
+```
+
+## Data sources
+
+- **PNG Department of Treasury**, 2027 National Budget, Volume 1: Tables 1, 6, 7, 22 and 33, and Appendix 1 (provincial grants).
+- **KPMG PNG** and **PwC PNG** 2027 Budget summaries: used to cross-check figures and for the 2028 projection.
+- **National Statistical Office (NSO)**:
+  - National accounts: GDP for 2023–2025, used for GDP per person. Budget-year shares of GDP use Treasury's forecast, since NSO measures past years only.
+  - 2024 National Population Census (final figures, October 2025): population for all per-person figures.
+- **Earlier edition** (`constants.ts`): 2024–2026 sector, province and district estimates, tagged *Earlier estimate* in the app.
 - **Province boundaries**: geoBoundaries PNG ADM1 (CC BY 4.0).
 
-To regenerate the map shapes: `node tools/makeShapes.mjs <simplified.geojson> data/provinceShapes.ts`.
-
-## Running Locally
-
-**Prerequisites:**  Node.js (v18+)
-
-1. **Clone the repository**:
-   ```bash
-   git clone [repository-url]
-   cd budgetviz
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Configure Environment**:
-   Create a `.env` file or set the following variable:
-   - `GEMINI_API_KEY`: your Google AI Studio API key (only needed for the AI assistant).
-
-4. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
-
 ---
-*Disclaimer: This dashboard is a visualization tool based on publicly available strategy papers and is not an official government publication.*
+
+*BudgetViz is an independent visualisation of public budget papers. It is not an official government publication.*
