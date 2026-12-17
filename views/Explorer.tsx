@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Copy, Download, Search } from 'lucide-react';
 import { SourceKind, SourceTag, Toast } from '../components/ui';
-import { EXPENDITURE, PERIODS, PRIORITIES_2027, PROVINCES_2027, REVENUE, SECTORS_2027, provinceTransfers } from '../data/budget2027';
+import { EXPENDITURE, PERIODS, PRIORITIES_2027, PROVINCES_2027, REVENUE, SECTORS_2027, SECTOR_DETAIL_2027, UNASSIGNED_DETAIL_2027, provinceTransfers } from '../data/budget2027';
 import { BUDGET_DATA } from '../constants';
 import { change, toCsv } from '../lib/format';
 
@@ -17,8 +17,19 @@ const DATASETS: Dataset[] = [
     rows: REVENUE.map((r) => ({ name: r.name, group: r.group, source: r.derived ? 'derived' : 'official', cells: PERIODS.map((x) => r.values[x.key]) })) },
   { key: 'exp', label: 'Spending by type', unit: 'K million', cols: p,
     rows: EXPENDITURE.map((r) => ({ name: r.name, group: r.group, source: r.derived ? 'derived' : 'official', cells: PERIODS.map((x) => r.values[x.key]) })) },
-  { key: 'sec', label: 'Spending by sector (2027)', unit: 'K million', cols: ['2027 total', 'of which capital', '2026 implied'],
-    rows: SECTORS_2027.map((s) => ({ name: s.name, group: 'Sector', source: 'official', cells: [s.total, s.capital, s.prev ?? null] })) },
+  { key: 'sec', label: 'Spending by sector (2027)', unit: 'K million',
+    cols: ['Wages', 'Goods & services', 'GoPNG capital', 'Donor grants', 'Loans', '2027 total', '2026 implied'],
+    rows: [
+      ...SECTORS_2027.map((s) => {
+        const f = SECTOR_DETAIL_2027[s.id];
+        return { name: s.name, group: 'Sector', source: 'official' as SourceKind, cells: [f.coe, f.gs, f.gopng, f.grants, f.loans, s.total, s.prev ?? null] };
+      }),
+      ...UNASSIGNED_DETAIL_2027.map((u) => ({ name: u.name, group: 'Not assigned to a sector', source: 'official' as SourceKind,
+        cells: [null, null, null, null, null, u.amount, null] })),
+    ] },
+  { key: 'named', label: 'Named sector allocations (2027)', unit: 'K million', cols: ['2027'],
+    rows: SECTORS_2027.flatMap((s) => SECTOR_DETAIL_2027[s.id].named.map((n) => ({
+      name: n.name, group: `${s.name} · ${n.group}`, source: 'official' as SourceKind, cells: [n.amount] }))) },
   { key: 'pri', label: 'Named priorities (2027)', unit: 'K million', cols: ['2027'],
     rows: PRIORITIES_2027.map((x) => ({ name: x.name, group: x.area, source: 'new', cells: [x.amount] })) },
   { key: 'prov', label: 'Provincial transfers (2027)', unit: 'K million', cols: ['Staffing', 'Function grants', 'GST share', 'Royalties', 'Bookmakers', 'Total transfers', 'Own-source'],

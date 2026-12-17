@@ -151,6 +151,142 @@ export const SECTOR_SUM_2027 = SECTORS_2027.reduce((a, s) => a + s.total, 0); //
 /** Spending Table 22 does not assign to a sector (interest, transfers etc.). Derived. */
 export const SECTOR_UNASSIGNED_2027 = +(HEADLINE_2027.expenditure - SECTOR_SUM_2027).toFixed(1);
 
+/* ---------------------------------------------------------------- Sector detail, 2027 (Table 22 + sector chapter) */
+
+/** Table 22 (Volume 1, p.62): each sector's operational and capital budget by funding type. */
+export type SectorFunding = { coe: number; gs: number; gopng: number; grants: number; loans: number };
+
+/** A named allocation from the sector chapter (Volume 1, pp.63–71). */
+export type NamedAllocation = { name: string; amount: number; group: string; note?: string };
+
+export type SectorDetail = SectorFunding & { named: NamedAllocation[] };
+
+// Components are as printed. Where Treasury rounds, they can differ from the sector total by K0.1m.
+export const SECTOR_DETAIL_2027: Record<string, SectorDetail> = {
+  'S-ADM': { coe: 1048.8, gs: 480.5, gopng: 2202.0, grants: 1066.6, loans: 16.0, named: [
+    { group: 'Agencies', name: 'National Parliament', amount: 449.9, note: 'K293.5m wages, K146.4m goods & services, K10.0m capital.' },
+    { group: 'Key investments', name: 'District Infrastructure Development Program (Kina for Kina)', amount: 420.0 },
+    { group: 'Key investments', name: 'PNG NRL bid', amount: 100.0 },
+    { group: 'Key investments', name: 'Ward Services Improvement Program', amount: 100.0 },
+    { group: 'Key investments', name: 'District Support Grant', amount: 62.0 },
+    { group: 'Key investments', name: 'Government Office Precinct', amount: 40.0 },
+    { group: 'Key investments', name: 'Wutung Border Post Infrastructure Program', amount: 25.0 },
+    { group: 'Key investments', name: 'Customs Container Examination Facility', amount: 20.0 },
+    { group: 'Key investments', name: 'Financial Management Information System', amount: 10.0 },
+  ] },
+  'S-COM': { coe: 57.8, gs: 15.6, gopng: 104.0, grants: 43.0, loans: 0, named: [
+    { group: 'Key investments', name: 'Church–State Partnership Program', amount: 20.0 },
+    { group: 'Key investments', name: 'Provincial Sports Infrastructure Development Program', amount: 15.0 },
+    { group: 'Key investments', name: 'National Youth Development Program', amount: 10.0 },
+    { group: 'Key investments', name: 'Censorship Information and Intervention', amount: 10.0 },
+    { group: 'Key investments', name: 'Child Protection', amount: 5.0 },
+    { group: 'Key investments', name: 'National Volunteers Intervention Program', amount: 5.0 },
+    { group: 'Key investments', name: 'National Museum and Art Gallery rehabilitation', amount: 5.0 },
+  ] },
+  'S-CROSS': { coe: 617.8, gs: 3411.3, gopng: 0, grants: 0, loans: 0, named: [
+    { group: 'Wages', name: 'State share contribution to Nambawan Super (automation)', amount: 274.8 },
+    { group: 'Wages', name: 'Retirement program', amount: 148.6 },
+    { group: 'Wages', name: 'Nambawan Super exit payments', amount: 129.4 },
+    { group: 'Goods & services', name: 'Office rentals', amount: 400.0 },
+    { group: 'Goods & services', name: 'Utility costs', amount: 400.0 },
+    { group: 'Goods & services', name: 'Settlement of outstanding arrears', amount: 152.0 },
+  ] },
+  'S-ECO': { coe: 291.9, gs: 58.5, gopng: 689.0, grants: 109.9, loans: 16.0, named: [
+    { group: 'Agriculture, trade, lands & tourism', name: 'Agriculture investments', amount: 134.0 },
+    { group: 'Agriculture, trade, lands & tourism', name: 'National Land Partnership Program', amount: 102.0 },
+    { group: 'Agriculture, trade, lands & tourism', name: 'National Rice Development Program', amount: 100.0 },
+    { group: 'Agriculture, trade, lands & tourism', name: 'Micro, small and medium enterprises', amount: 72.0 },
+    { group: 'Agriculture, trade, lands & tourism', name: 'State equity', amount: 50.0 },
+    { group: 'Agriculture, trade, lands & tourism', name: 'Special Economic Zone', amount: 10.0 },
+    { group: 'Mining & petroleum', name: 'Porgera infrastructure development grant', amount: 100.0 },
+    { group: 'Mining & petroleum', name: 'Ramu infrastructure development grant', amount: 100.0 },
+    { group: 'Mining & petroleum', name: 'Papua LNG infrastructure development grant', amount: 100.0 },
+    { group: 'Mining & petroleum', name: 'Papua LNG business development grant', amount: 100.0 },
+    { group: 'Mining & petroleum', name: 'Wafi infrastructure development grant', amount: 50.0 },
+    { group: 'Mining & petroleum', name: 'Lihir infrastructure development grant', amount: 50.0 },
+    { group: 'Mining & petroleum', name: 'Ok Tedi infrastructure development grant', amount: 50.0 },
+    { group: 'Mining & petroleum', name: 'PNG LNG infrastructure development grant', amount: 50.0 },
+  ] },
+  'S-EDU': { coe: 3155.2, gs: 1041.0, gopng: 289.0, grants: 127.5, loans: 76.0, named: [
+    { group: 'Key investments', name: 'Higher Education Program', amount: 151.0 },
+    { group: 'Key investments', name: 'General Education Program', amount: 65.0, note: 'Mainly primary education.' },
+    { group: 'Key investments', name: 'TVET expansion', amount: 40.0 },
+    { group: 'Key investments', name: 'Research and Technology Development Programs', amount: 10.0 },
+  ] },
+  'S-HLT': { coe: 1501.7, gs: 1085.2, gopng: 364.0, grants: 273.0, loans: 211.0, named: [
+    { group: 'Key investments', name: 'Provincial Hospitals Development Program', amount: 195.0 },
+    { group: 'Key investments', name: 'Health Service Sector Development Program', amount: 63.0 },
+    { group: 'Key investments', name: 'District Hospitals Development Program', amount: 50.0 },
+    { group: 'Key investments', name: 'Strategic health infrastructure', amount: 50.0 },
+    { group: 'Key investments', name: 'Port Moresby General Hospital cancer unit', amount: 25.0 },
+    { group: 'Key investments', name: 'HIV/AIDS Support Program', amount: 5.0 },
+  ] },
+  'S-LAW': { coe: 1260.4, gs: 776.8, gopng: 400.0, grants: 65.0, loans: 0, named: [
+    { group: 'Agencies', name: 'Judiciary (operational)', amount: 486.6,
+      note: 'Plus K5.0m capital. Volume 1 prints K214.9m wages and K266.7m goods & services, which sum to K481.6m.' },
+    { group: 'Agencies', name: 'Defence Force, National Intelligence Office and Narcotics Bureau (operational)', amount: 425.3 },
+    { group: '2027 election security', name: 'Police', amount: 330.0 },
+    { group: '2027 election security', name: 'Defence', amount: 100.0 },
+    { group: '2027 election security', name: 'Correctional Services', amount: 16.0 },
+    { group: '2027 election security', name: 'National Intelligence Organisation / Justice & Attorney General', amount: 3.0 },
+    { group: '2027 election security', name: 'Election operations', amount: 383.5,
+      note: 'The rest of the K832.5m election allocation. Volume 1 does not say which sector funds it.' },
+    { group: 'Key investments', name: 'Special Police Assistance Program', amount: 200.0 },
+    { group: 'Key investments', name: 'Correctional Services Infrastructure Program', amount: 20.0 },
+    { group: 'Key investments', name: 'Agency case management systems', amount: 12.0 },
+    { group: 'Key investments', name: 'Infrastructure and capital works', amount: 10.0 },
+    { group: 'Key investments', name: 'National Jail Program', amount: 10.0 },
+    { group: 'Key investments', name: 'Sector ICT Program', amount: 5.0 },
+    { group: 'Key investments', name: 'Community correctional centres', amount: 5.0, note: 'In all districts.' },
+    { group: 'Defence & national security', name: 'Defence and national security', amount: 86.0 },
+    { group: 'Defence & national security', name: 'Defence and Correctional Service re-fleeting', amount: 20.0 },
+    { group: 'Defence & national security', name: 'PNGDF Air Capability Program', amount: 20.0 },
+    { group: 'Defence & national security', name: 'PNGDF Infrastructure Program', amount: 20.0 },
+    { group: 'Defence & national security', name: 'Border posts', amount: 5.0 },
+    { group: 'Operating programs', name: 'Prisoner rations', amount: 59.6, note: 'Across 22 provincial jails.' },
+    { group: 'Operating programs', name: 'Police fuel', amount: 37.0 },
+    { group: 'Operating programs', name: 'Kumul 23 counter-terrorism unit', amount: 17.7 },
+  ] },
+  'S-PRV': { coe: 420.9, gs: 808.2, gopng: 1751.0, grants: 76.0, loans: 35.5, named: [
+    { group: 'Fixed commitments', name: 'District Services Improvement Program (DSIP)', amount: 1020.0 },
+    { group: 'Fixed commitments', name: 'Provincial Services Improvement Program (PSIP)', amount: 220.0 },
+    { group: 'Agencies', name: 'Autonomous Bougainville Government', amount: 506.4,
+      note: 'K153.3m wages, K38.2m goods & services, K315.0m capital grants.' },
+  ] },
+  'S-TRN': { coe: 133.3, gs: 23.7, gopng: 1533.0, grants: 232.0, loans: 734.5, named: [
+    { group: 'Roads & bridges', name: 'Connect PNG missing-link roads', amount: 470.0 },
+    { group: 'Roads & bridges', name: 'National road maintenance', amount: 100.0 },
+    { group: 'Roads & bridges', name: 'Sub-national road maintenance', amount: 60.0 },
+    { group: 'Roads & bridges', name: 'Commodity access roads', amount: 50.0 },
+    { group: 'Roads & bridges', name: 'National bridges', amount: 20.0 },
+    { group: 'Air', name: 'National Airport Infrastructure Development Program', amount: 80.0 },
+    { group: 'Air', name: 'Rural airstrips rehabilitation and maintenance', amount: 10.0 },
+    { group: 'Air', name: 'International airports security systems upgrade', amount: 7.0 },
+    { group: 'Air', name: 'National Weather Service', amount: 5.0 },
+    { group: 'Sea', name: 'PNG Ports Infrastructure Investment Program', amount: 121.5 },
+    { group: 'Sea', name: 'Maritime safety equipment modernisation', amount: 50.0 },
+    { group: 'Sea', name: 'National Shipping Services Program', amount: 20.0 },
+    { group: 'Sea', name: 'Rabaul Port upgrade', amount: 16.0 },
+  ] },
+  'S-UTL': { coe: 75.0, gs: 10.0, gopng: 165.0, grants: 0, loans: 137.0, named: [
+    { group: 'Key investments', name: 'Air Niugini re-fleeting', amount: 250.0,
+      note: 'Listed under Utilities in Volume 1, although it is larger than the sector’s K165.0m GoPNG capital.' },
+    { group: 'Key investments', name: 'Power Sector Development Project', amount: 81.0 },
+    { group: 'Key investments', name: 'National Power Generation Investment Program', amount: 10.0 },
+    { group: 'Key investments', name: 'National Water Supply Development Program', amount: 10.0 },
+    { group: 'Key investments', name: 'District Towns Water Supply Program', amount: 10.0 },
+    { group: 'Key investments', name: 'Fibre Optic Connectivity Program', amount: 5.0 },
+    { group: 'Key investments', name: 'Housing rehabilitation', amount: 5.0 },
+  ] },
+};
+
+/** Spending outside the Table 22 sectors (Tables 19 and 22). Sums to SECTOR_UNASSIGNED_2027 within K0.2m rounding. */
+export const UNASSIGNED_DETAIL_2027 = [
+  { id: 'U-INT', name: 'Interest on debt', amount: 4002.8 },
+  { id: 'U-GST', name: 'GST & bookmakers’ tax transfers to provinces', amount: 1475.0 },
+  { id: 'U-NTRA', name: 'Revenue kept by agencies under the NTRA Act', amount: 655.9 },
+];
+
 /* ---------------------------------------------------------------- Named priorities, 2027 */
 
 export type Priority = { name: string; amount: number; area: string; note?: string };

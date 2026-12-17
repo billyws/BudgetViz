@@ -115,6 +115,8 @@ export type BarItem = {
   split?: number;
   tag?: SourceKind; tagTitle?: string;
   detail?: React.ReactNode; children?: BarItem[];
+  /** extra content shown after the children when expanded */
+  after?: React.ReactNode;
 };
 type BarListProps = {
   items: BarItem[]; max?: number; prevLabel?: string; curLabel?: string;
@@ -131,7 +133,7 @@ export const BarList: React.FC<BarListProps> = ({ items, max, prevLabel, curLabe
   const row = (d: BarItem, idx: number, nested = false) => {
     const w = mounted ? (d.value / top) * 100 : 0;
     const pw = d.prev !== undefined ? (d.prev / top) * 100 : null;
-    const hasMore = expandable && (d.detail || (d.children && d.children.length));
+    const hasMore = expandable && (d.detail || d.after || (d.children && d.children.length));
     const isOpen = open === d.id;
     const Tag: any = hasMore ? 'button' : 'div';
     const tipBody = (
@@ -170,9 +172,11 @@ export const BarList: React.FC<BarListProps> = ({ items, max, prevLabel, curLabe
         </Tag>
         {isOpen && (
           <div className="subbars">
-            {d.detail && <p className="small muted" style={{ marginBottom: 'var(--sp-2)' }}>{d.detail}</p>}
+            {d.detail && <div className="small muted" style={{ marginBottom: 'var(--sp-2)' }}>{d.detail}</div>}
             {d.children && d.children.length > 0 &&
-              <BarList items={d.children} prevLabel={prevLabel} curLabel={curLabel} good={good} format={format} />}
+              <BarList items={d.children} prevLabel={prevLabel} curLabel={curLabel} good={good} format={format}
+                expandable={expandable} showShare={showShare ? d.value : undefined} />}
+            {d.after}
           </div>
         )}
       </div>
@@ -181,7 +185,7 @@ export const BarList: React.FC<BarListProps> = ({ items, max, prevLabel, curLabe
 
   return (
     <>
-      {(prevLabel || splitLabels) && (
+      {(splitLabels || (prevLabel && items.some((d) => d.prev !== undefined))) && (
         <div className="legend" aria-hidden>
           {splitLabels ? <>
             <span><i style={{ background: 'var(--c-bar)' }} />{splitLabels[0]}</span>
