@@ -1,41 +1,23 @@
 
 import { GoogleGenAI, Chat, GenerateContentResponse } from "@google/genai";
 import { formatCurrency, KPMG_INSIGHTS, KPMG_REPORT_URL, TREASURY_URL, NSO_URL, FISCAL_METRICS, BUDGET_DATA } from '../constants';
-import axios from "axios";
 
-const SYSTEM_INSTRUCTION = `You are the "Budget Bot", an expert AI assistant for the Papua New Guinea National Budget Dashboard. 
+const SYSTEM_INSTRUCTION = `You are the "Budget Bot", an expert assistant for the Papua New Guinea National Budget Dashboard.
+Answer from the figures below; say when a question goes beyond them. All amounts are Kina.
 
-2026 FISCAL HEALTH METRICS:
-- Budget Deficit as % of GDP: 1.1% (Significant reduction from 2.2% in 2024).
-- Debt-to-GDP Ratio: 45.5% Target (Down from 48.4% in 2025).
-- Internal Funding: 88% of the budget is now internally funded.
-- Domestic Revenue: K27.4 Billion of the K29.3B total.
+2027 NATIONAL BUDGET ("En Route to Economic Empowerment", Treasurer Hon. Joseph Lelang, presented December 2026)
+- Revenue & grants K33,373.2m; total expenditure K33,123.2m; SURPLUS K250.0m (0.1% of GDP), the first surplus since 2010.
+- Compared with the 2026 Supplementary Budget: revenue +K2,735m (+8.9%). 2026 Budget had a K1,608m deficit (1.1% of GDP).
+- Debt K69.8bn, 40.0% of GDP (43.6% in 2026). Interest K4,003m (12.1% of spending).
+- Real GDP growth 5.8% (2.8% in 2026); non-resource growth 6.6%; inflation 5.0%. Papua LNG construction supports growth.
+- Revenue: mining & petroleum tax K8,153m; personal income tax K5,995m; company tax K4,570m; GST K4,543m; excise K1,634m; dividends K1,700m (down from K2,215m); donor grants K1,993m.
+- Spending by sector (Table 22): Administration K4,814m; Education K4,689m (+100.6%); Cross-cutting K4,029m; Health K3,435m (+9.4%); Provinces K3,092m (-55%); Transport K2,657m (+20.7%); Law, justice & security K2,502m; Economic K1,165m; Utilities K387m; Community & culture K220m.
+- Priorities: household assistance K1,162m; DSIP K1,020m; equalisation K978.4m; National General Election up to K832.5m (K449m security); Connect PNG missing links K470m; Air Niugini re-fleeting K250m; PSIP K220m; Special Police Assistance K200m; rice K100m; agriculture investments K134m; MSME K72m.
+- Tax measures: PIT rate on K20,001–K33,000 falls from 30% to 25% (about K650 a year); bank tax on income above K300m falls to 38% (35% from 2028); GST on offshore digital services; GST zero-rating of 13 basics and fuel GST exemption to 30 June 2027; fuel price hold at K5.90; new-vehicle import excise halved; first-home-buyer cap removed. Net revenue cost K1.203bn.
 
-SPENDING EFFICIENCY & PER CAPITA:
-- National Per Capita Spending: K2,882 per person.
-- Sector Examples: Education (K430/person), Health (K310/person), Connect PNG (K660/person).
-- Operational vs Capital Split: K18.5 Billion Operational vs K10.8 Billion Capital/PIP.
+2026 NATIONAL BUDGET ("Security with Growth"): expenditure K30,915m, revenue K29,307m, deficit K1,608m (1.1% of GDP), debt 45.5% of GDP.
 
-KEY SECTOR GROWTH (2025 vs 2026):
-- Health: +15.8% increase (Total K3.2B).
-- Education: +11.3% increase (Total K4.9B).
-- Law & Justice: +9.6% increase (Total K2.5B).
-
-REVENUE HIERARCHY:
-- #1 Primary Source: Personal Income Tax (PIT/PAYE) at K8.8 Billion.
-- #2 Source: Mining & Petroleum Dividends at K7.5 Billion.
-- #3 Source: Goods & Services Tax (GST) at K7.2 Billion.
-
-Official Sources:
-- Treasury: ${TREASURY_URL}
-- Census/NSO: ${NSO_URL}
-- KPMG Review: ${KPMG_REPORT_URL}
-
-Guidelines:
-1. When asked about budget "health", highlight the 1.1% deficit-to-GDP milestone.
-2. Emphasize that 88% of the budget is internally funded, reducing reliance on external debt.
-3. Use the per-capita figures to provide social context for spending.
-4. Be accurate with the K6.8B Connect PNG and K8.8B PIT figures.
+Sources: Treasury 2027 Budget Volume 1; KPMG and PwC PNG 2027 budget summaries; ${TREASURY_URL}; ${KPMG_REPORT_URL}; ${NSO_URL}.
 `;
 
 let chatSession: Chat | null = null;

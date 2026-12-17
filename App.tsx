@@ -1,148 +1,126 @@
-
-import React, { useState } from 'react';
-import { LayoutDashboard, Table, ArrowRightLeft, FileText, Menu, X, Landmark, ExternalLink, Map } from 'lucide-react';
-import Dashboard from './components/Dashboard';
-import DataExplorer from './components/DataExplorer';
-import ComparisonView from './components/ComparisonView';
-import ProvincialMap from './components/ProvincialMap';
-import { ViewMode } from './types';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowRightLeft, BadgePercent, Coins, LayoutDashboard, Map as MapIcon, Table } from 'lucide-react';
+import Overview from './views/Overview';
+import Revenue from './views/Revenue';
+import Spending from './views/Spending';
+import Provinces from './views/Provinces';
+import Changes from './views/Changes';
+import Explorer from './views/Explorer';
+import { Year, YearContext, yearInfo } from './components/ui';
+import { useHashRoute, useStoredState } from './lib/hooks';
+import { KPMG_2027, PWC_2027, TREASURY_2027_VOL1 } from './data/budget2027';
 import { KPMG_REPORT_URL, TREASURY_URL } from './constants';
 
+const ROUTES = ['overview', 'revenue', 'spending', 'provinces', 'changes', 'explorer'] as const;
+type Route = (typeof ROUTES)[number];
+const NAV: { r: Route; label: string; short: string; icon: any }[] = [
+  { r: 'overview', label: 'Overview', short: 'Overview', icon: LayoutDashboard },
+  { r: 'revenue', label: 'Revenue', short: 'Revenue', icon: Coins },
+  { r: 'spending', label: 'Spending', short: 'Spending', icon: ArrowRightLeft },
+  { r: 'provinces', label: 'Provinces', short: 'Provinces', icon: MapIcon },
+  { r: 'changes', label: 'What changes in 2027', short: 'Changes', icon: BadgePercent },
+  { r: 'explorer', label: 'Data explorer', short: 'Data', icon: Table },
+];
+
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<ViewMode>(ViewMode.DASHBOARD);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [route, go] = useHashRoute(ROUTES, 'overview');
+  const [year, setYear] = useStoredState<Year>('budgetviz.year', 2027);
+  const tabsRef = useRef<HTMLElement>(null);
+  const [ink, setInk] = useState({ x: 0, w: 0 });
 
-  const renderContent = () => {
-    switch (currentView) {
-      case ViewMode.DASHBOARD:
-        return <Dashboard />;
-      case ViewMode.EXPLORER:
-        return <DataExplorer />;
-      case ViewMode.COMPARE:
-        return <ComparisonView />;
-      case ViewMode.MAP:
-        return <ProvincialMap />;
-      default:
-        return <Dashboard />;
-    }
-  };
+  // Sliding underline under the active tab
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = tabsRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      if (el) { setInk({ x: el.offsetLeft, w: el.offsetWidth }); el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [route]);
 
-  const NavItem = ({ mode, icon: Icon, label }: { mode: ViewMode, icon: any, label: string }) => (
-    <button
-      onClick={() => {
-        setCurrentView(mode);
-        setMobileMenuOpen(false);
-      }}
-      className={`flex items-center gap-3 px-4 py-3 rounded-lg w-full transition-colors ${
-        currentView === mode 
-          ? 'bg-blue-50 text-blue-700 font-medium' 
-          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-      }`}
-    >
-      <Icon className="w-5 h-5" />
-      <span>{label}</span>
-    </button>
-  );
+  useEffect(() => { window.scrollTo({ top: 0 }); document.title = `${NAV.find((n) => n.r === route)!.label} · PNG Budget ${year}`; }, [route, year]);
+
+  // Keyboard: 1–6 switch views, Y toggles year, / searches the data
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(t.tagName)) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= NAV.length) go(NAV[n - 1].r);
+      else if (e.key.toLowerCase() === 'y') setYear(year === 2027 ? 2026 : 2027);
+      else if (e.key === '/') { e.preventDefault(); go('explorer'); setTimeout(() => document.getElementById('explorer-search')?.focus(), 60); }
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [go, year, setYear]);
+
+  const View = { overview: Overview, revenue: Revenue, spending: Spending, provinces: Provinces, changes: Changes, explorer: Explorer }[route];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row font-sans">
-      {/* Sidebar (Desktop) */}
-      <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 h-screen sticky top-0">
-        <div className="p-6 border-b border-slate-100">
-          <div className="flex items-center gap-2 text-blue-800">
-            <div className="bg-blue-600 p-2 rounded-lg">
-               <Landmark className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="font-bold text-lg leading-tight">PNG Budget</h1>
-              <span className="text-xs text-slate-500 font-medium">2026 Dashboard</span>
-            </div>
+    <YearContext.Provider value={yearInfo(year)}>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="band">
+        <div className="wrap topbar">
+          <a className="brand" href="#overview" onClick={() => go('overview')} aria-label="PNG Budget, overview">
+            <span className="brand-mark" aria-hidden>K</span>
+            <span>
+              <span className="brand-name" style={{ display: 'block' }}>PNG National Budget</span>
+              <span className="brand-sub">BudgetViz · independent visual guide</span>
+            </span>
+          </a>
+          <span className="yearswitch-label" id="year-label">Budget year</span>
+          <div className="yearswitch" role="group" aria-labelledby="year-label">
+            <span className="thumb" aria-hidden style={{ transform: `translateX(${year === 2027 ? '100%' : '0'})` }} />
+            <button aria-pressed={year === 2026} onClick={() => setYear(2026)}>2026</button>
+            <button aria-pressed={year === 2027} onClick={() => setYear(2027)}>2027</button>
           </div>
         </div>
-        
-        <nav className="flex-1 p-4 space-y-2">
-          <NavItem mode={ViewMode.DASHBOARD} icon={LayoutDashboard} label="Overview" />
-          <NavItem mode={ViewMode.MAP} icon={Map} label="Provincial Map" />
-          <NavItem mode={ViewMode.EXPLORER} icon={Table} label="Data Explorer" />
-          <NavItem mode={ViewMode.COMPARE} icon={ArrowRightLeft} label="Comparison" />
-        </nav>
-
-        <div className="p-4 border-t border-slate-100 space-y-4">
-          <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
-            <h4 className="text-xs font-semibold text-slate-500 uppercase mb-2">Government Source</h4>
-            <p className="text-xs text-slate-400 mb-2">
-              Based on projected 2026 National Budget Strategy.
-            </p>
-            <a 
-              href={TREASURY_URL} 
-              target="_blank" 
-              rel="noreferrer"
-              className="text-xs text-blue-600 hover:underline inline-flex items-center gap-1"
-            >
-              <FileText className="w-3 h-3" />
-              Treasury Dept
-            </a>
-          </div>
-
-          <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-            <h4 className="text-xs font-semibold text-blue-800 uppercase mb-2">Independent View</h4>
-            <a 
-              href={KPMG_REPORT_URL}
-              target="_blank" 
-              rel="noreferrer"
-              className="text-xs text-blue-600 hover:underline inline-flex items-center gap-1 leading-snug"
-            >
-              <ExternalLink className="w-3 h-3 flex-shrink-0" />
-              KPMG Budget Analysis
-            </a>
-          </div>
-        </div>
-      </aside>
-
-      {/* Mobile Header */}
-      <header className="md:hidden bg-white border-b border-slate-200 p-4 flex justify-between items-center sticky top-0 z-20">
-        <div className="flex items-center gap-2 text-blue-800">
-          <div className="bg-blue-600 p-1.5 rounded-lg">
-             <Landmark className="w-5 h-5 text-white" />
-          </div>
-          <span className="font-bold">PNG Budget 2026</span>
-        </div>
-        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-          {mobileMenuOpen ? <X className="text-slate-600" /> : <Menu className="text-slate-600" />}
-        </button>
       </header>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-10 bg-white pt-20 px-4">
-           <nav className="space-y-2">
-            <NavItem mode={ViewMode.DASHBOARD} icon={LayoutDashboard} label="Overview" />
-            <NavItem mode={ViewMode.MAP} icon={Map} label="Provincial Map" />
-            <NavItem mode={ViewMode.EXPLORER} icon={Table} label="Data Explorer" />
-            <NavItem mode={ViewMode.COMPARE} icon={ArrowRightLeft} label="Comparison" />
-          </nav>
-        </div>
-      )}
+      <div className="tabs-bar">
+        <nav className="wrap tabs" ref={tabsRef} aria-label="Sections">
+          {NAV.map((n, i) => (
+            <a key={n.r} className="tab" href={`#${n.r}`} aria-current={route === n.r ? 'page' : undefined}
+              onClick={(e) => { e.preventDefault(); go(n.r); }}>
+              <n.icon size={18} aria-hidden />
+              <span className="tab-text-long">{n.label}</span>
+              <span className="tab-text-short">{n.short}</span>
+              <kbd aria-hidden>{i + 1}</kbd>
+            </a>
+          ))}
+          <span className="tab-ink" aria-hidden style={{ width: ink.w, transform: `translateX(${ink.x}px)` }} />
+        </nav>
+      </div>
 
-      {/* Main Content */}
-      <main className="flex-1 p-4 md:p-8 overflow-y-auto h-screen">
-        <div className="max-w-7xl mx-auto">
-          <header className="mb-8 hidden md:block">
-            <h2 className="text-2xl font-bold text-slate-800">
-              {currentView === ViewMode.DASHBOARD && 'Executive Summary'}
-              {currentView === ViewMode.MAP && 'Provincial Equity Map'}
-              {currentView === ViewMode.EXPLORER && 'Detailed Allocations'}
-              {currentView === ViewMode.COMPARE && 'Budget Comparison'}
-            </h2>
-            <p className="text-slate-500">
-              Analyzing the 2026 National Budget Strategy Paper
-            </p>
-          </header>
-          
-          {renderContent()}
-        </div>
+      <main id="main" tabIndex={-1}>
+        <div key={route}><View go={go} /></div>
       </main>
-    </div>
+
+      <footer className="foot">
+        <div className="wrap cols">
+          <div>
+            <h2>Sources</h2>
+            <ul>
+              <li><a href={TREASURY_2027_VOL1} target="_blank" rel="noreferrer">Treasury, 2027 National Budget, Volume 1</a></li>
+              <li><a href={KPMG_2027} target="_blank" rel="noreferrer">KPMG PNG, 2027 Budget summary</a></li>
+              <li><a href={PWC_2027} target="_blank" rel="noreferrer">PwC PNG, 2027 Budget insights</a></li>
+              <li><a href={KPMG_REPORT_URL} target="_blank" rel="noreferrer">KPMG PNG, 2026 Budget review</a></li>
+              <li><a href={TREASURY_URL} target="_blank" rel="noreferrer">Department of Treasury</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>How to read the tags</h2>
+            <p><b>Treasury</b>: printed in the budget papers. <b>Derived</b>: computed from printed totals so charts add up. <b>Earlier estimate</b>: carried over from the 2026 edition of this dashboard and not reconciled to Treasury tables.</p>
+          </div>
+          <div>
+            <h2>Shortcuts</h2>
+            <p>1–6 switch sections · Y switches year · / searches the data. Province boundaries: geoBoundaries (CC BY 4.0).</p>
+            <p style={{ marginTop: 'var(--sp-3)', opacity: .8 }}>An independent visualisation of public budget papers, not an official government publication.</p>
+          </div>
+        </div>
+      </footer>
+    </YearContext.Provider>
   );
 };
 

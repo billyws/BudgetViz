@@ -1,0 +1,118 @@
+/* =====================================================================
+   BudgetViz design tokens — see DESIGN_SYSTEM.md
+   Every colour, size, radius, shadow and motion value used by the app
+   comes from here. Components never hard-code these values.
+   ===================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Colour: brand (PNG national colours) ---- */
+  --c-brand: #c8102e;          /* flag red — header band, current-year marks */
+  --c-brand-strong: #9e0c24;   /* pressed / hover on brand */
+  --c-brand-soft: #fbe7ea;     /* tinted backgrounds, selected rows */
+  --c-on-brand: #ffffff;
+  --c-gold: #f2b705;           /* accent: surplus, highlights. Never body text */
+  --c-gold-soft: #fff4cc;
+  --c-on-gold: #2b1f00;
+  --c-night: #17151a;          /* flag black — footer band, ink */
+
+  /* ---- Colour: neutrals ---- */
+  --c-bg: #ffffff;
+  --c-surface: #ffffff;
+  --c-surface-2: #f6f4f2;      /* sunken wells, table stripes */
+  --c-ink: #17151a;
+  --c-ink-2: #5d5960;          /* secondary text, axis labels (7.0:1) */
+  --c-ink-3: #77727a;          /* tertiary — 13px+ only (4.7:1) */
+  --c-line: #e8e4e1;           /* hairlines, gridlines */
+  --c-line-strong: #c9c3bf;    /* baselines, input borders */
+  --c-focus: #1257c9;
+
+  /* ---- Colour: data ---- */
+  --c-bar: var(--c-brand);           /* the selected year */
+  --c-bar-prev: #d9d3cf;             /* the comparison year */
+  --c-bar-alt: #5d5960;              /* second segment in a two-part bar */
+  --c-deficit: var(--c-brand);
+  --c-surplus: var(--c-gold);
+  --seq-1: #fde3e5; --seq-2: #f6aab1; --seq-3: #e5677a; --seq-4: #c8102e; --seq-5: #7a0a1c;
+
+  /* ---- Colour: status (always paired with icon + words) ---- */
+  --c-up: #0a6e1f;
+  --c-down: #b3261e;
+  --c-derived: #7a5a00;
+  --c-derived-soft: #fff4cc;
+  --c-legacy: #4b4f8a;
+  --c-legacy-soft: #ecedf8;
+
+  /* ---- Type ---- */
+  --font-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 13px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 18px;
+  --fs-lg: 22px; --fs-xl: 30px; --fs-2xl: clamp(32px, 4.4vw, 48px);
+  --fs-hero: clamp(40px, 6.2vw, 76px);
+  --lh-tight: 1.05; --lh-snug: 1.25; --lh-body: 1.55;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 750;
+
+  /* ---- Space (4px base) ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-7: 32px; --sp-8: 40px; --sp-9: 56px; --sp-10: 72px;
+  --gutter: clamp(16px, 3.5vw, 40px);
+  --content-max: 1240px;
+
+  /* ---- Shape ---- */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --bw: 1px;
+  --sh-1: 0 1px 2px rgba(23, 21, 26, .06), 0 1px 1px rgba(23, 21, 26, .04);
+  --sh-2: 0 8px 24px rgba(23, 21, 26, .12), 0 2px 6px rgba(23, 21, 26, .06);
+  --sh-3: 0 18px 48px rgba(23, 21, 26, .18);
+
+  /* ---- Motion ---- */
+  --dur-1: 120ms;   /* hover, press */
+  --dur-2: 220ms;   /* toggles, popovers */
+  --dur-3: 480ms;   /* view enter */
+  --dur-4: 900ms;   /* data: bar growth, map fills */
+  --dur-count: 1100ms; /* number count-up (JS reads this) */
+  --stagger: 45ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+
+  /* ---- Layers ---- */
+  --z-sticky: 20; --z-popover: 40; --z-toast: 60;
+}
+
+/* ---- Night: same idea, re-stepped for a dark surface ---- */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+    --c-brand: #e2364d; --c-brand-strong: #ff5a6e; --c-brand-soft: #3a1419;
+    --c-gold: #f5c33b; --c-gold-soft: #3a2e08;
+    --c-bg: #121113; --c-surface: #1a181b; --c-surface-2: #232025;
+    --c-ink: #f2eff0; --c-ink-2: #b2adb4; --c-ink-3: #9a95a0;
+    --c-line: #2f2c31; --c-line-strong: #4a464d; --c-focus: #7fb0ff;
+    --c-bar-prev: #4a464d; --c-bar-alt: #9a95a0;
+    --seq-1: #3a1d22; --seq-2: #6b2230; --seq-3: #a42a40; --seq-4: #dd4860; --seq-5: #ff95a3;
+    --c-up: #5fd17a; --c-down: #ff8a80; --c-derived: #f5c33b; --c-derived-soft: #3a2e08;
+    --c-legacy: #aab0ff; --c-legacy-soft: #25264a;
+    --sh-1: 0 1px 2px rgba(0, 0, 0, .5); --sh-2: 0 8px 24px rgba(0, 0, 0, .5); --sh-3: 0 18px 48px rgba(0, 0, 0, .6);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-brand: #e2364d; --c-brand-strong: #ff5a6e; --c-brand-soft: #3a1419;
+  --c-gold: #f5c33b; --c-gold-soft: #3a2e08;
+  --c-bg: #121113; --c-surface: #1a181b; --c-surface-2: #232025;
+  --c-ink: #f2eff0; --c-ink-2: #b2adb4; --c-ink-3: #9a95a0;
+  --c-line: #2f2c31; --c-line-strong: #4a464d; --c-focus: #7fb0ff;
+  --c-bar-prev: #4a464d; --c-bar-alt: #9a95a0;
+  --seq-1: #3a1d22; --seq-2: #6b2230; --seq-3: #a42a40; --seq-4: #dd4860; --seq-5: #ff95a3;
+  --c-up: #5fd17a; --c-down: #ff8a80; --c-derived: #f5c33b; --c-derived-soft: #3a2e08;
+  --c-legacy: #aab0ff; --c-legacy-soft: #25264a;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .5); --sh-2: 0 8px 24px rgba(0, 0, 0, .5); --sh-3: 0 18px 48px rgba(0, 0, 0, .6);
+}
+:root[data-theme='light'] { color-scheme: light; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; --dur-count: 0ms; --stagger: 0ms; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
