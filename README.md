@@ -10,6 +10,7 @@ BudgetViz bridges the gap between the budget papers and public understanding. It
 
 ## What's in it
 - **Year switch (2026 / 2027)** in the header, remembered between visits. Figures tween to the new year instead of reloading.
+- **In brief** (the landing page, written for everyone): what the budget means for each person, the budget as coins out of every K100, a card for each essential service (education, health, police, roads, water and power, farming, help with living costs, district funding) with per-person amounts and what it pays for, where the money comes from, whether the government is living within its means, and budget words in plain language.
 - **Overview**: the fiscal balance from the 2025 deficit to the 2027 surplus, headline KPIs, a **Sankey chart** of how revenue flows through the budget to spending by type or by sector (with borrowing in deficit years and the surplus in 2027), six things to know, and the forecast's assumptions.
 - **Revenue**: every Treasury revenue line, with the comparison year marked on each bar.
 - **Spending**: Treasury Table 22 sectors (recurrent vs capital), Table 7 economic classification, and the named 2027 priorities. In 2026 mode it shows the dashboard's earlier sector detail with program drill-down.
@@ -17,7 +18,7 @@ BudgetViz bridges the gap between the budget papers and public understanding. It
 - **What changes in 2027**: tax and cost-of-living measures, filterable by who they affect.
 - **Data explorer**: every figure in the app, searchable and sortable, with CSV copy and download.
 - **Source tags** on every figure: *Treasury* (printed in the papers), *Derived* (computed from printed totals so charts add up) or *Earlier estimate* (carried over from the 2026 edition).
-- Keyboard shortcuts (1–6 views, Y year, / search), shareable `#view` URLs, dark mode, reduced-motion support and a phone layout with bottom navigation.
+- Keyboard shortcuts (1–7 views, Y year, / search), shareable `#view` URLs, dark mode, reduced-motion support and a phone layout with bottom navigation.
 
 See **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)** for the audit, tokens, motion spec and component guide.
 
@@ -31,6 +32,7 @@ See **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)** for the audit, tokens, motion spec 
 ## Data Sources
 - **PNG Department of Treasury**: 2027 National Budget, Volume 1: Tables 1, 6, 7, 22, 33 and Appendix 1 (provincial grants). All 2027 figures are in `data/budget2027.ts`, with the table each comes from.
 - **KPMG PNG** and **PwC PNG**: 2027 Budget summaries, used to cross-check figures and for the 2028 projection.
+- **NSO 2024 National Population Census** (final figures, October 2025): national and provincial population for all per-person figures.
 - **Earlier edition data** (`constants.ts`): the 2024–2026 sector, province and district estimates from the 2026 version of this dashboard. They are tagged *Earlier estimate* in the app because they do not reconcile to Treasury tables.
 - **Province boundaries**: geoBoundaries PNG ADM1 (CC BY 4.0).
 

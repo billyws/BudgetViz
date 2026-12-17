@@ -262,3 +262,48 @@ table.data tbody tr:hover { background: var(--c-surface-2); }
 .sk-hint { display: none; }
 @media (max-width: 760px) { .sk-hint { display: block; } }
 .chip:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Brief (plain-language landing page) ---------- */
+.brief { font-size: var(--fs-md); }
+.brief .lede { font-size: clamp(18px, 2vw, 20px); color: var(--c-ink); }
+.brief-big { color: var(--c-brand); display: block; font-size: clamp(56px, 9vw, 112px); line-height: .95; margin-bottom: var(--sp-2); }
+.moneyline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-6); }
+.moneyline > div { border-top: 3px solid var(--c-ink); padding-top: var(--sp-2); }
+.moneyline > div.is-gold { border-color: var(--c-gold); }
+.moneyline span { display: block; font-size: var(--fs-sm); color: var(--c-ink-2); }
+.moneyline b { font: var(--fw-bold) var(--fs-lg)/1.2 var(--font-display); }
+
+.coins-fig { margin: 0; }
+.coins { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(3px, .8vw, 7px); margin: var(--sp-3) 0 var(--sp-4); max-width: 440px; }
+.coin { aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(0,0,0,.14), inset 0 0 0 2px rgba(255,255,255,.18);
+  transition: transform var(--dur-3) var(--ease-spring) var(--d, 0ms), opacity var(--dur-2); cursor: default; }
+.coins.has-hot .coin:not(.is-hot) { opacity: .18; }
+.coin-key { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0 var(--sp-4); }
+.coin-key button { width: 100%; display: grid; grid-template-columns: 12px 16px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; border: 0; background: none; padding: 6px var(--sp-2); min-height: 40px; border-radius: var(--r-sm); cursor: pointer; text-align: left; font-size: var(--fs-sm); }
+.coin-key button:hover, .coin-key button:focus-visible { background: var(--c-surface-2); }
+.coin-key i { width: 12px; height: 12px; border-radius: 50%; }
+.coin-key .k-val { font-weight: var(--fw-bold); }
+
+.ess { display: grid; gap: var(--sp-2); align-content: start; border-top: 5px solid var(--accent); scroll-margin-top: 140px; }
+.ess-head { display: flex; align-items: center; gap: var(--sp-3); }
+.ess-head h3 { font-size: var(--fs-lg); }
+.ess-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--c-ink); flex: none; }
+.ess-amount { font: var(--fw-bold) clamp(36px, 4vw, 46px)/1 var(--font-display); margin-top: var(--sp-2); }
+.ess-per { font-size: var(--fs-base); color: var(--c-ink-2); }
+.ess-per b { color: var(--c-ink); }
+.ess-list { margin: var(--sp-2) 0 0; padding-left: 1.1em; font-size: var(--fs-base); display: grid; gap: 4px; }
+.ess-fact { font-size: var(--fs-sm); font-weight: var(--fw-semibold); background: var(--c-surface-2); border-radius: var(--r-sm); padding: var(--sp-2) var(--sp-3); margin-top: var(--sp-2); }
+
+.per100 { display: grid; gap: var(--sp-2); }
+.per100-row { display: grid; grid-template-columns: 56px minmax(0, 300px) minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 36px; }
+.per100-row > b { font: var(--fw-bold) var(--fs-lg)/1 var(--font-display); text-align: right; }
+.per100-name { font-size: var(--fs-base); }
+.per100-coins { display: flex; flex-wrap: wrap; gap: 3px; }
+.per100-coins i { width: 14px; height: 14px; border-radius: 50%; background: var(--c-gold); box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); transition: transform var(--dur-3) var(--ease-spring) var(--d, 0ms); }
+@media (max-width: 720px) { .per100-row { grid-template-columns: 48px minmax(0, 1fr); } .per100-coins { grid-column: 2; } }
+
+.simple-list { margin: var(--sp-3) 0 0; padding-left: 1.1em; display: grid; gap: var(--sp-3); }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--sp-4) var(--sp-6); margin: 0; }
+.words div { border-left: 3px solid var(--c-brand); padding-left: var(--sp-3); }
+.words dt { font: var(--fw-bold) var(--fs-md)/1.2 var(--font-display); }
+.words dd { margin: 4px 0 0; color: var(--c-ink-2); font-size: var(--fs-base); }

@@ -138,7 +138,7 @@ export type Sector = { id: string; name: string; total: number; capital: number;
 export const SECTORS_2027: Sector[] = [
   { id: 'S-ADM', name: 'Administration', total: 4813.8, capital: 2202.0, blurb: 'Central agencies, Parliament, Treasury, Finance and whole-of-government services.' },
   { id: 'S-EDU', name: 'Education', total: 4688.7, capital: 289.0, prev: 2337.4, prevNote: 'Up K2,351.3m (+100.6%) on 2026.', blurb: 'Schools, teachers, tuition support and higher education.' },
-  { id: 'S-CROSS', name: 'Cross-cutting', total: 4029.1, capital: 0, blurb: 'Whole-of-government items not assigned to one sector, including the household assistance package.' },
+  { id: 'S-CROSS', name: 'Cross-cutting', total: 4029.1, capital: 0, blurb: 'Whole-of-government items that Treasury does not assign to a single sector.' },
   { id: 'S-HLT', name: 'Health', total: 3434.9, capital: 364.0, prev: 3139.8, prevNote: '+9.4% on 2026 (2026 implied).', blurb: 'Hospitals, Provincial Health Authorities and medical supplies.' },
   { id: 'S-PRV', name: 'Provinces', total: 3091.5, capital: 1751.0, prev: 6868.0, prevNote: 'Down K3,776.5m (−55%) on 2026.', blurb: 'Provincial governments, DSIP and PSIP service-improvement programs.' },
   { id: 'S-TRN', name: 'Transport', total: 2656.5, capital: 1533.0, prev: 2200.9, prevNote: '+20.7% on 2026 (2026 implied).', blurb: 'Roads including Connect PNG, aviation, ports and maritime.' },
@@ -245,3 +245,20 @@ export const GLOSSARY: Record<string, string> = {
   'Function grants': 'National grants that pay for provincial goods & services in health, education, transport and other functions.',
   'Equalisation': 'The amount set aside for provinces under the intergovernmental financing arrangement, based on net national revenue.',
 };
+
+/* ---------------------------------------------------------------- People (for per-person figures) */
+
+export const CENSUS_URL = 'https://png.unfpa.org/sites/default/files/pub-pdf/2025-11/2024-National-Population-Census-Final-Figures%20%281%29.pdf';
+
+/** NSO 2024 National Population Census, final figures (October 2025), Table 1. */
+export const POPULATION_2024 = 10185363;
+export const CENSUS_2024: Record<string, number> = {
+  'PROV-04': 300019, 'PROV-06': 203545, 'PROV-07': 373779, 'PROV-01': 756754, 'PROV-08': 412158,
+  'PROV-09': 273950, 'PROV-03': 602085, 'PROV-17': 489971, 'PROV-05': 462566, 'PROV-10': 458406,
+  'PROV-11': 800072, 'PROV-21': 365806, 'PROV-22': 455208, 'PROV-02': 997545, 'PROV-13': 761154,
+  'PROV-14': 631791, 'PROV-15': 362721, 'PROV-20': 69560, 'PROV-19': 237780, 'PROV-12': 434757,
+  'PROV-18': 368643, 'PROV-16': 367093,
+};
+
+/** Public-service workforce planned for 2027 (Treasury Vol 1, Table 1, headcounts). */
+export const WORKFORCE_2027 = { teachers: 82701, healthWorkers: 19431, police: 8170 };

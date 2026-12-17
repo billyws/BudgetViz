@@ -61,6 +61,8 @@ The palette comes from the PNG flag: **red** leads, **gold** is the single sharp
 | `--c-line` / `--c-line-strong` | `#e8e4e1` / `#c9c3bf` | `#2f2c31` / `#4a464d` | Hairlines / baselines, inputs |
 | `--c-up` / `--c-down` | `#0a6e1f` / `#b3261e` | `#5fd17a` / `#ff8a80` | Delta text, always with an arrow icon |
 | `--c-flow-3` | `#0b7a75` | `#3fb8b0` | Third flow group in the Sankey (transfers to provinces) |
+| `--cat-1…7` | `#257de0` `#f47230` `#00b894` `#f2a600` `#ee7fac` `#008a17` `#6a4ce2` | dark steps of the same hues | Essential services on the Brief page, in this fixed (colour-blind-safe) order |
+| `--cat-n1…n3` | greys | greys | Non-service spending on the Brief page |
 | `--seq-1…5` | pink → deep red | dark → bright red | Map choropleth (one hue, sequential) |
 
 **Data colour rules**
@@ -123,6 +125,9 @@ Titles state the finding ("Education doubles to K4.7bn…"), not the topic. Labe
 | **BalanceChart** | `components/BalanceChart.tsx` | highlight year | hover/focus per column | each column focusable with a spoken label |
 | **ProvinceMap** | `components/ProvinceMap.tsx` | measure: transfers · per person · function grants · GST | hover, selected, partial (hatched) | provinces focusable, Enter selects, ranked list as alternative |
 | **Sankey** | `components/Sankey.tsx` | spending by type · by sector (2027) | hover/focus traces one flow, others fade | bands and nodes focusable with spoken values; "Show as table" alternative; scrolls sideways below 760px |
+| **CoinGrid** | `views/Brief.tsx` | 100 coins = K100 | hover a category to light its coins; legend buttons jump to the matching card | `role=img` with every share spoken; legend items are buttons |
+| **EssentialCard** | `views/Brief.tsx` | accent colour per service | — | heading, total, per-person figure and change in words |
+| **Per100Row** | `views/Brief.tsx` | — | coins pop in | the number is text; coins are decorative |
 | **Toast** | `components/ui.tsx` | — | — | `role=status` |
 
 ### Do / don't
@@ -135,3 +140,17 @@ Titles state the finding ("Education doubles to K4.7bn…"), not the topic. Labe
 
 ### Adding a component
 Use existing tokens; if a new value is needed, add a token first. Give it focus, hover and reduced-motion states, a 44px target, and a text alternative for any graphic.
+
+---
+
+## 4. Writing for everyone
+
+The audience is everyone: students, parents and people with no finance background. The **In brief** page is the default landing page and follows these rules; the detailed pages keep Treasury's terms but explain them with info tips.
+
+1. **Lead with a number people can hold.** Per person, per day or per week, using the 2024 Census population (10,185,363), and say so on the page.
+2. **Out of every K100.** Shares are shown as whole kina of K100, rounded so they add up to exactly 100.
+3. **Everyday names.** "Schools & education", not "Education sector"; "Income tax paid by workers (PAYE)", not "PIT".
+4. **Say what the money buys.** Every essential card lists named items from the budget papers with their amounts.
+5. **Use comparisons, not judgements.** "Interest costs more than the whole health budget" is a fact; the page does not say whether that is good or bad.
+6. **Explain every term once,** in the plain-language word list.
+7. **Short sentences,** about 15 words; body text 17–18px on the In brief page.

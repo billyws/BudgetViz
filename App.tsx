@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowRightLeft, BadgePercent, Coins, LayoutDashboard, Map as MapIcon, Table } from 'lucide-react';
+import { ArrowRightLeft, BadgePercent, Coins, LayoutDashboard, Map as MapIcon, Table, Users } from 'lucide-react';
+import Brief from './views/Brief';
 import Overview from './views/Overview';
 import Revenue from './views/Revenue';
 import Spending from './views/Spending';
@@ -11,9 +12,10 @@ import { useHashRoute, useStoredState } from './lib/hooks';
 import { KPMG_2027, PWC_2027, TREASURY_2027_VOL1 } from './data/budget2027';
 import { KPMG_REPORT_URL, TREASURY_URL } from './constants';
 
-const ROUTES = ['overview', 'revenue', 'spending', 'provinces', 'changes', 'explorer'] as const;
+const ROUTES = ['brief', 'overview', 'revenue', 'spending', 'provinces', 'changes', 'explorer'] as const;
 type Route = (typeof ROUTES)[number];
 const NAV: { r: Route; label: string; short: string; icon: any }[] = [
+  { r: 'brief', label: 'In brief', short: 'Brief', icon: Users },
   { r: 'overview', label: 'Overview', short: 'Overview', icon: LayoutDashboard },
   { r: 'revenue', label: 'Revenue', short: 'Revenue', icon: Coins },
   { r: 'spending', label: 'Spending', short: 'Spending', icon: ArrowRightLeft },
@@ -23,7 +25,7 @@ const NAV: { r: Route; label: string; short: string; icon: any }[] = [
 ];
 
 const App: React.FC = () => {
-  const [route, go] = useHashRoute(ROUTES, 'overview');
+  const [route, go] = useHashRoute(ROUTES, 'brief');
   const [year, setYear] = useStoredState<Year>('budgetviz.year', 2027);
   const tabsRef = useRef<HTMLElement>(null);
   const [ink, setInk] = useState({ x: 0, w: 0 });
@@ -41,7 +43,7 @@ const App: React.FC = () => {
 
   useEffect(() => { window.scrollTo({ top: 0 }); document.title = `${NAV.find((n) => n.r === route)!.label} · PNG Budget ${year}`; }, [route, year]);
 
-  // Keyboard: 1–6 switch views, Y toggles year, / searches the data
+  // Keyboard: 1–7 switch views, Y toggles year, / searches the data
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -55,14 +57,14 @@ const App: React.FC = () => {
     return () => window.removeEventListener('keydown', on);
   }, [go, year, setYear]);
 
-  const View = { overview: Overview, revenue: Revenue, spending: Spending, provinces: Provinces, changes: Changes, explorer: Explorer }[route];
+  const View = { brief: Brief, overview: Overview, revenue: Revenue, spending: Spending, provinces: Provinces, changes: Changes, explorer: Explorer }[route];
 
   return (
     <YearContext.Provider value={yearInfo(year)}>
       <a className="skip" href="#main">Skip to content</a>
       <header className="band">
         <div className="wrap topbar">
-          <a className="brand" href="#overview" onClick={() => go('overview')} aria-label="PNG Budget, overview">
+          <a className="brand" href="#brief" onClick={(e) => { e.preventDefault(); go('brief'); }} aria-label="PNG Budget, in brief">
             <span className="brand-mark" aria-hidden>K</span>
             <span>
               <span className="brand-name" style={{ display: 'block' }}>PNG National Budget</span>
@@ -115,7 +117,7 @@ const App: React.FC = () => {
           </div>
           <div>
             <h2>Shortcuts</h2>
-            <p>1–6 switch sections · Y switches year · / searches the data. Province boundaries: geoBoundaries (CC BY 4.0).</p>
+            <p>1–7 switch sections · Y switches year · / searches the data. Province boundaries: geoBoundaries (CC BY 4.0).</p>
             <p style={{ marginTop: 'var(--sp-3)', opacity: .8 }}>An independent visualisation of public budget papers, not an official government publication.</p>
           </div>
         </div>

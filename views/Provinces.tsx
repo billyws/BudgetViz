@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
 import ProvinceMap, { MapDatum } from '../components/ProvinceMap';
 import { BarList, InfoTip, SourceTag, Strip, useYear } from '../components/ui';
-import { PROVINCES_2027, provinceTransfers } from '../data/budget2027';
+import { CENSUS_2024, PROVINCES_2027, provinceTransfers } from '../data/budget2027';
 import { BUDGET_DATA } from '../constants';
 import { kina } from '../lib/format';
 
@@ -16,7 +16,7 @@ const MEASURES: { key: Measure; label: string; short: string }[] = [
 
 const PROVS = BUDGET_DATA.filter((b) => b.category === 'Province');
 const nameOf = (id: string) => PROVS.find((p) => p.id === id)?.name ?? id;
-const popOf = (id: string) => PROVS.find((p) => p.id === id)?.population ?? 0;
+const popOf = (id: string) => CENSUS_2024[id] ?? PROVS.find((p) => p.id === id)?.population ?? 0;
 const perPerson = (k: number) => `K${Math.round(k).toLocaleString('en-PG')}`;
 
 const Provinces: React.FC = () => {
@@ -38,7 +38,7 @@ const Provinces: React.FC = () => {
       });
     }
     return PROVS.map((p) => {
-      const raw = m === 'perPerson' ? p.allocation2026 / (p.population || 1) : p.allocation2026;
+      const raw = m === 'perPerson' ? p.allocation2026 / popOf(p.id) : p.allocation2026;
       const fmt = m === 'perPerson' ? perPerson(raw) : kina(raw);
       return { id: p.id, name: p.name, value: raw, raw, label: `2026 allocation${m === 'perPerson' ? ' per person' : ''}: ${fmt}` };
     });
@@ -90,7 +90,7 @@ const Provinces: React.FC = () => {
             {is27 ? <>
               <p className="kpi-value" style={{ fontSize: 'var(--fs-xl)' }}>{kina(provinceTransfers(p27))}</p>
               <p className="small muted" style={{ marginBottom: 'var(--sp-4)' }}>
-                national transfers in 2027 · {perPerson(provinceTransfers(p27) / popOf(sel))} per person
+                national transfers in 2027 · {perPerson(provinceTransfers(p27) / popOf(sel))} per person · {popOf(sel).toLocaleString('en-PG')} people
               </p>
               <Strip parts={[
                 { label: 'Staffing', value: p27.staffing, color: 'var(--c-brand)', ink: 'var(--c-on-brand)' },
@@ -111,7 +111,7 @@ const Provinces: React.FC = () => {
               {p27.partial && <p className="note" style={{ marginTop: 'var(--sp-3)' }}><Info size={16} aria-hidden /><span>{p27.partial}</span></p>}
             </> : <>
               <p className="kpi-value" style={{ fontSize: 'var(--fs-xl)' }}>{kina(legacy.allocation2026)}</p>
-              <p className="small muted" style={{ marginBottom: 'var(--sp-4)' }}>2026 allocation · {perPerson(legacy.allocation2026 / (legacy.population || 1))} per person · population {legacy.population?.toLocaleString('en-PG')}</p>
+              <p className="small muted" style={{ marginBottom: 'var(--sp-4)' }}>2026 allocation · {perPerson(legacy.allocation2026 / popOf(sel))} per person · {popOf(sel).toLocaleString('en-PG')} people (2024 Census)</p>
               <BarList items={BUDGET_DATA.filter((b) => b.parentId === sel).map((b) => ({
                 id: b.id, label: `${b.name}${b.category === 'District' ? ' (DSIP)' : ''}`, value: b.allocation2026 / 1e6,
               }))} curLabel="2026" />
@@ -137,7 +137,7 @@ const Provinces: React.FC = () => {
           </ol>
           <p className="xsmall muted" style={{ marginTop: 'var(--sp-2)' }}>
             {is27 ? '* Partial: Bougainville’s transfers beyond the staffing grant are not published in Volume 1. ' : ''}
-            Per-person figures use the population estimates already in this dashboard.
+            Per-person figures use the 2024 National Population Census.
           </p>
         </aside>
       </div>
