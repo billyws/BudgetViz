@@ -139,7 +139,7 @@ export const SECTORS_2027: Sector[] = [
   { id: 'S-ADM', name: 'Administration', total: 4813.8, capital: 2202.0, blurb: 'Central agencies, Parliament, Treasury, Finance and whole-of-government services.' },
   { id: 'S-EDU', name: 'Education', total: 4688.7, capital: 289.0, prev: 2337.4, prevNote: 'Up K2,351.3m (+100.6%) on 2026.', blurb: 'Schools, teachers, tuition support and higher education.' },
   { id: 'S-CROSS', name: 'Cross-cutting', total: 4029.1, capital: 0, blurb: 'Whole-of-government items that Treasury does not assign to a single sector.' },
-  { id: 'S-HLT', name: 'Health', total: 3434.9, capital: 364.0, prev: 3139.8, prevNote: '+9.4% on 2026 (2026 implied).', blurb: 'Hospitals, Provincial Health Authorities and medical supplies.' },
+  { id: 'S-HLT', name: 'Health', total: 3434.9, capital: 364.0, prev: 3368.4, prevNote: 'Up K66.5m (+2.0%) on the 2026 Budget (Volume 1, p.66).', blurb: 'Hospitals, Provincial Health Authorities and medical supplies.' },
   { id: 'S-PRV', name: 'Provinces', total: 3091.5, capital: 1751.0, prev: 6868.0, prevNote: 'Down K3,776.5m (−55%) on 2026.', blurb: 'Provincial governments, DSIP and PSIP service-improvement programs.' },
   { id: 'S-TRN', name: 'Transport', total: 2656.5, capital: 1533.0, prev: 2200.9, prevNote: '+20.7% on 2026 (2026 implied).', blurb: 'Roads including Connect PNG, aviation, ports and maritime.' },
   { id: 'S-LAW', name: 'Law, justice & security', total: 2502.1, capital: 400.0, blurb: 'Police, Correctional Services, courts, Defence and election security.' },

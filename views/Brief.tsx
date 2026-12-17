@@ -64,7 +64,7 @@ const ESSENTIALS: Essential[] = [
     pays: ['Teachers’ pay and school running costs', 'Help with school fees (tuition fee support continues)', `Scholarships for university and college (TESAS): ${kinaM(pri('TESAS'))}`],
     fact: `${WORKFORCE_2027.teachers.toLocaleString('en-PG')} teachers: one for every ${Math.round(POPULATION_2024 / WORKFORCE_2027.teachers)} people`,
     note: 'In the same year, the Provinces sector falls by K3.8bn.' },
-  { id: 'hlt', icon: HeartPulse, color: 'var(--cat-2)', title: 'Health & hospitals', amount: sec('S-HLT').total, change: 9.4,
+  { id: 'hlt', icon: HeartPulse, color: 'var(--cat-2)', title: 'Health & hospitals', amount: sec('S-HLT').total, change: 2.0,
     pays: ['Hospitals and health centres', 'Provincial Health Authorities that run local health services', 'Medicines and medical supplies'],
     fact: `${WORKFORCE_2027.healthWorkers.toLocaleString('en-PG')} health workers: one for every ${Math.round(POPULATION_2024 / WORKFORCE_2027.healthWorkers)} people` },
   { id: 'law', icon: Shield, color: 'var(--cat-4)', title: 'Police, courts & safety', amount: sec('S-LAW').total,

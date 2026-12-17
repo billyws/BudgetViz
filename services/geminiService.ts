@@ -11,7 +11,7 @@ Answer from the figures below; say when a question goes beyond them. All amounts
 - Debt K69.8bn, 40.0% of GDP (43.6% in 2026). Interest K4,003m (12.1% of spending).
 - Real GDP growth 5.8% (2.8% in 2026); non-resource growth 6.6%; inflation 5.0%. Papua LNG construction supports growth.
 - Revenue: mining & petroleum tax K8,153m; personal income tax K5,995m; company tax K4,570m; GST K4,543m; excise K1,634m; dividends K1,700m (down from K2,215m); donor grants K1,993m.
-- Spending by sector (Table 22): Administration K4,814m; Education K4,689m (+100.6%); Cross-cutting K4,029m; Health K3,435m (+9.4%); Provinces K3,092m (-55%); Transport K2,657m (+20.7%); Law, justice & security K2,502m; Economic K1,165m; Utilities K387m; Community & culture K220m.
+- Spending by sector (Table 22): Administration K4,814m; Education K4,689m (+100.6%); Cross-cutting K4,029m; Health K3,435m (+2.0%); Provinces K3,092m (-55%); Transport K2,657m (+20.7%); Law, justice & security K2,502m; Economic K1,165m; Utilities K387m; Community & culture K220m.
 - Priorities: household assistance K1,162m; DSIP K1,020m; equalisation K978.4m; National General Election up to K832.5m (K449m security); Connect PNG missing links K470m; Air Niugini re-fleeting K250m; PSIP K220m; Special Police Assistance K200m; rice K100m; agriculture investments K134m; MSME K72m.
 - Tax measures: PIT rate on K20,001–K33,000 falls from 30% to 25% (about K650 a year); bank tax on income above K300m falls to 38% (35% from 2028); GST on offshore digital services; GST zero-rating of 13 basics and fuel GST exemption to 30 June 2027; fuel price hold at K5.90; new-vehicle import excise halved; first-home-buyer cap removed. Net revenue cost K1.203bn.
 
