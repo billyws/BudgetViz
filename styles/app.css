@@ -238,3 +238,27 @@ table.data tbody tr:hover { background: var(--c-surface-2); }
 /* Toast */
 .toast { position: fixed; left: 50%; bottom: var(--sp-6); transform: translateX(-50%); background: var(--c-night); color: #fff; padding: var(--sp-3) var(--sp-5); border-radius: var(--r-pill); box-shadow: var(--sh-3); z-index: var(--z-toast); animation: rise var(--dur-2) var(--ease-out) both; font-size: var(--fs-sm); }
 @media (max-width: 720px) { .toast { bottom: 96px; } }
+
+/* ---------- Sankey ---------- */
+.sankey-wrap { margin-inline: calc(-1 * var(--sp-2)); padding-inline: var(--sp-2); }
+.sankey { display: block; overflow: visible; font-family: var(--font-body); }
+.sankey .sweep { transition: width calc(var(--dur-4) * 1.6) var(--ease-in-out) 150ms; }
+.sk-link { opacity: .42; transition: opacity var(--dur-2) var(--ease-out), d var(--dur-4) var(--ease-out); cursor: pointer; outline: none; }
+.sankey.has-focus .sk-link.off { opacity: .1; }
+.sankey.has-focus .sk-link.on { opacity: .75; }
+.sk-node rect { transition: y var(--dur-4) var(--ease-out), height var(--dur-4) var(--ease-out); }
+.sk-node text { transition: y var(--dur-4) var(--ease-out), opacity var(--dur-2); }
+.sankey.has-focus .sk-node.off { opacity: .35; }
+.sk-mid-node { fill: var(--c-ink); cursor: pointer; outline: none; transition: y var(--dur-4) var(--ease-out), height var(--dur-4) var(--ease-out); }
+.sk-label { font-size: 13px; font-weight: 600; fill: var(--c-ink); }
+.sk-value { font-size: 13px; fill: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.sk-head { font-size: 13px; font-weight: 600; fill: var(--c-ink-2); }
+.sk-mid { font: 750 17px var(--font-display); fill: var(--c-ink); }
+.sk-sub { font-size: 14px; font-weight: 600; fill: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.sk-leader { stroke: var(--c-line-strong); fill: none; }
+.sk-link:focus-visible { opacity: .8; stroke: var(--c-focus); stroke-width: 2; }
+.sk-table { margin-top: var(--sp-4); font-size: var(--fs-sm); }
+.sk-table summary { cursor: pointer; color: var(--c-brand); font-weight: var(--fw-semibold); min-height: 32px; display: inline-flex; align-items: center; }
+.sk-hint { display: none; }
+@media (max-width: 760px) { .sk-hint { display: block; } }
+.chip:disabled { opacity: .45; cursor: not-allowed; }

@@ -60,6 +60,7 @@ The palette comes from the PNG flag: **red** leads, **gold** is the single sharp
 | `--c-ink` / `--c-ink-2` / `--c-ink-3` | `#17151a` / `#5d5960` / `#77727a` | `#f2eff0` / `#b2adb4` / `#9a95a0` | Text, 3 steps only |
 | `--c-line` / `--c-line-strong` | `#e8e4e1` / `#c9c3bf` | `#2f2c31` / `#4a464d` | Hairlines / baselines, inputs |
 | `--c-up` / `--c-down` | `#0a6e1f` / `#b3261e` | `#5fd17a` / `#ff8a80` | Delta text, always with an arrow icon |
+| `--c-flow-3` | `#0b7a75` | `#3fb8b0` | Third flow group in the Sankey (transfers to provinces) |
 | `--seq-1…5` | pink → deep red | dark → bright red | Map choropleth (one hue, sequential) |
 
 **Data colour rules**
@@ -101,8 +102,9 @@ Titles state the finding ("Education doubles to K4.7bn…"), not the topic. Labe
 1. View enter: eyebrow → title → lede → content rise 14px and fade, staggered by `--stagger`.
 2. Data enter: bars grow from zero (`useMounted`), the balance chart's columns grow from the zero line left to right, values fade in after their bar.
 3. Year switch: thumb springs across; KPI numbers **tween from the old value to the new** rather than restarting; bars and map fills morph in place.
-4. The 2027 surplus bar pulses a gold ring twice after it lands, the one celebratory moment.
-5. `prefers-reduced-motion`: every duration is 0 and the count-up jumps to its value.
+4. The Sankey's bands sweep in left to right (`--dur-4` × 1.6); switching year or view morphs the bands in place.
+5. The 2027 surplus bar pulses a gold ring twice after it lands, the one celebratory moment.
+6. `prefers-reduced-motion`: every duration is 0 and the count-up jumps to its value.
 
 ---
 
@@ -120,6 +122,7 @@ Titles state the finding ("Education doubles to K4.7bn…"), not the topic. Labe
 | **Strip** | `components/ui.tsx` | 2–5 parts | — | `role=img` with spoken shares |
 | **BalanceChart** | `components/BalanceChart.tsx` | highlight year | hover/focus per column | each column focusable with a spoken label |
 | **ProvinceMap** | `components/ProvinceMap.tsx` | measure: transfers · per person · function grants · GST | hover, selected, partial (hatched) | provinces focusable, Enter selects, ranked list as alternative |
+| **Sankey** | `components/Sankey.tsx` | spending by type · by sector (2027) | hover/focus traces one flow, others fade | bands and nodes focusable with spoken values; "Show as table" alternative; scrolls sideways below 760px |
 | **Toast** | `components/ui.tsx` | — | — | `role=status` |
 
 ### Do / don't

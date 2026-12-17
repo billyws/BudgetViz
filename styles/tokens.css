@@ -32,6 +32,7 @@
   --c-bar: var(--c-brand);           /* the selected year */
   --c-bar-prev: #d9d3cf;             /* the comparison year */
   --c-bar-alt: #5d5960;              /* second segment in a two-part bar */
+  --c-flow-3: #0b7a75;               /* third flow group in the Sankey (provinces) */
   --c-deficit: var(--c-brand);
   --c-surplus: var(--c-gold);
   --seq-1: #fde3e5; --seq-2: #f6aab1; --seq-3: #e5677a; --seq-4: #c8102e; --seq-5: #7a0a1c;
@@ -90,7 +91,7 @@
     --c-bg: #121113; --c-surface: #1a181b; --c-surface-2: #232025;
     --c-ink: #f2eff0; --c-ink-2: #b2adb4; --c-ink-3: #9a95a0;
     --c-line: #2f2c31; --c-line-strong: #4a464d; --c-focus: #7fb0ff;
-    --c-bar-prev: #4a464d; --c-bar-alt: #9a95a0;
+    --c-bar-prev: #4a464d; --c-bar-alt: #9a95a0; --c-flow-3: #3fb8b0;
     --seq-1: #3a1d22; --seq-2: #6b2230; --seq-3: #a42a40; --seq-4: #dd4860; --seq-5: #ff95a3;
     --c-up: #5fd17a; --c-down: #ff8a80; --c-derived: #f5c33b; --c-derived-soft: #3a2e08;
     --c-legacy: #aab0ff; --c-legacy-soft: #25264a;
@@ -104,7 +105,7 @@
   --c-bg: #121113; --c-surface: #1a181b; --c-surface-2: #232025;
   --c-ink: #f2eff0; --c-ink-2: #b2adb4; --c-ink-3: #9a95a0;
   --c-line: #2f2c31; --c-line-strong: #4a464d; --c-focus: #7fb0ff;
-  --c-bar-prev: #4a464d; --c-bar-alt: #9a95a0;
+  --c-bar-prev: #4a464d; --c-bar-alt: #9a95a0; --c-flow-3: #3fb8b0;
   --seq-1: #3a1d22; --seq-2: #6b2230; --seq-3: #a42a40; --seq-4: #dd4860; --seq-5: #ff95a3;
   --c-up: #5fd17a; --c-down: #ff8a80; --c-derived: #f5c33b; --c-derived-soft: #3a2e08;
   --c-legacy: #aab0ff; --c-legacy-soft: #25264a;

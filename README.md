@@ -10,7 +10,7 @@ BudgetViz bridges the gap between the budget papers and public understanding. It
 
 ## What's in it
 - **Year switch (2026 / 2027)** in the header, remembered between visits. Figures tween to the new year instead of reloading.
-- **Overview**: the fiscal balance from the 2025 deficit to the 2027 surplus, headline KPIs, the largest revenue and spending lines, six things to know, and the forecast's assumptions.
+- **Overview**: the fiscal balance from the 2025 deficit to the 2027 surplus, headline KPIs, a **Sankey chart** of how revenue flows through the budget to spending by type or by sector (with borrowing in deficit years and the surplus in 2027), six things to know, and the forecast's assumptions.
 - **Revenue**: every Treasury revenue line, with the comparison year marked on each bar.
 - **Spending**: Treasury Table 22 sectors (recurrent vs capital), Table 7 economic classification, and the named 2027 priorities. In 2026 mode it shows the dashboard's earlier sector detail with program drill-down.
 - **Provinces**: a self-contained SVG map of all 22 provinces coloured by 2027 national transfers, per-person transfers, function grants or GST share, with a ranked list and a breakdown for each province.

@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
 import BalanceChart from '../components/BalanceChart';
-import { BarList, InfoTip, Kpi, SourceTag, useYear } from '../components/ui';
-import { ASSUMPTIONS, EXPENDITURE, FISCAL_PATH, HEADLINE_2027, REVENUE } from '../data/budget2027';
+import Sankey from '../components/Sankey';
+import { SECTOR_GROUPS, SOURCE_GROUPS, USE_GROUPS, sources, usesBySector2027, usesByType } from '../lib/flows';
+import { useStoredState } from '../lib/hooks';
+import { InfoTip, Kpi, SourceTag, useYear } from '../components/ui';
+import { ASSUMPTIONS, FISCAL_PATH, HEADLINE_2027 } from '../data/budget2027';
 import { kinaM, kinaSigned, pct } from '../lib/format';
 
 const THEMES = [
@@ -20,8 +23,13 @@ const Overview: React.FC<{ go: (r: any) => void }> = ({ go }) => {
   const prev = FISCAL_PATH.find((f) => f.key === cmp)!;
   const is27 = year === 2027;
 
-  const topRev = [...REVENUE].sort((a, b) => b.values[cur] - a.values[cur]).slice(0, 5);
-  const topExp = [...EXPENDITURE].filter((e) => !e.derived).sort((a, b) => b.values[cur] - a.values[cur]).slice(0, 5);
+  const [flowMode, setFlowMode] = useStoredState<'type' | 'sector'>('budgetviz.flow', 'type');
+  const mode = is27 ? flowMode : 'type';
+  const src = useMemo(() => sources(cur, now.balance), [cur, now.balance]);
+  const uses = useMemo(() => (mode === 'sector' ? usesBySector2027(now.balance) : usesByType(cur, now.balance)), [mode, cur, now.balance]);
+  const topIn = [...src].filter((n) => n.group !== 'borrow').sort((a, b) => b.value - a.value);
+  const topOut = [...uses].filter((n) => n.group !== 'surplus' && n.group !== 'other').sort((a, b) => b.value - a.value)[0];
+  const flowTitle = `${topIn[0].label} and ${topIn[1].label.toLowerCase()} bring in the most; ${topOut.label.toLowerCase()} take${topOut.label.endsWith('s') ? '' : 's'} the largest share`;
 
   return (
     <div className="view wrap">
@@ -58,22 +66,24 @@ const Overview: React.FC<{ go: (r: any) => void }> = ({ go }) => {
           foot={<><span className={`delta ${now.debtPctGdp <= prev.debtPctGdp ? 'up' : 'down'}`}>{now.debtPctGdp <= prev.debtPctGdp ? '↓' : '↑'} {Math.abs(now.debtPctGdp - prev.debtPctGdp).toFixed(1)} pts</span><span>{kinaM(now.debt)} owed</span></>} />
       </div>
 
-      <section className="section grid-2">
-        <div className="reveal" style={{ '--i': 4 } as React.CSSProperties}>
-          <div className="section-head">
-            <div><h2 className="h2">Where the money comes from</h2><p>Five largest of {REVENUE.length} revenue lines, {curLabel}.</p></div>
-            <button className="link" onClick={() => go('revenue')}>All revenue <ArrowRight size={16} /></button>
+      <section className="section reveal" style={{ '--i': 4 } as React.CSSProperties}>
+        <div className="section-head">
+          <div>
+            <h2 className="h2">{flowTitle}</h2>
+            <p>Each band’s width is its share of the {curLabel}. Hover or tab to a band to trace it; small lines are combined.</p>
           </div>
-          <BarList items={topRev.map((r) => ({ id: r.id, label: r.name, value: r.values[cur], prev: r.values[cmp], tag: r.derived ? 'derived' : undefined }))}
-            curLabel={curLabel} prevLabel={cmpLabel} good="up" />
+          <div className="chips" role="group" aria-label="Show spending by">
+            <button className="chip" aria-pressed={mode === 'type'} onClick={() => setFlowMode('type')}>By type of spending</button>
+            <button className="chip" aria-pressed={mode === 'sector'} disabled={!is27} onClick={() => setFlowMode('sector')}
+              title={is27 ? undefined : 'Treasury publishes a sector table for 2027 only'}>By sector</button>
+          </div>
         </div>
-        <div className="reveal" style={{ '--i': 5 } as React.CSSProperties}>
-          <div className="section-head">
-            <div><h2 className="h2">Where it goes</h2><p>Five largest types of spending, {curLabel}.</p></div>
-            <button className="link" onClick={() => go('spending')}>All spending <ArrowRight size={16} /></button>
-          </div>
-          <BarList items={topExp.map((r) => ({ id: r.id, label: r.name, value: r.values[cur], prev: r.values[cmp] }))}
-            curLabel={curLabel} prevLabel={cmpLabel} />
+        <p className="xsmall muted sk-hint" style={{ marginBottom: 'var(--sp-2)' }}>Scroll sideways to see the whole chart.</p>
+        <Sankey left={src} right={uses} groups={[...SOURCE_GROUPS.filter((g) => src.some((n) => n.group === g.key)), ...(mode === 'sector' ? SECTOR_GROUPS : USE_GROUPS).filter((g) => uses.some((n) => n.group === g.key))]}
+          centerLabel={curLabel} leftTotalLabel={now.balance < 0 ? 'Revenue & borrowing' : 'Revenue & grants'} rightTotalLabel={now.balance > 0 ? 'Spending & surplus' : 'Spending'} />
+        <div className="chips" style={{ marginTop: 'var(--sp-4)', gap: 'var(--sp-5)' }}>
+          <button className="link" onClick={() => go('revenue')}>Every revenue line <ArrowRight size={16} /></button>
+          <button className="link" onClick={() => go('spending')}>Every spending line <ArrowRight size={16} /></button>
         </div>
       </section>
 
